@@ -8,6 +8,11 @@ import { PERMISSIONS, hasPermission } from '@/shared/constants/rbac.js';
 import { useAuthStore } from '@/shared/stores/authStore.js';
 import { useBranchStore } from '@/shared/stores/branchStore.js';
 import { EmptyState, ErrorState, SkeletonCards, SkeletonTable } from '@/shared/components/StateViews.jsx';
+import {
+  ComparisonBarChart,
+  PaymentSplitChart,
+  SalesTrendChart,
+} from '@/features/reports/components/ReportCharts.jsx';
 
 export default function ReportsPage() {
   const user = useAuthStore((s) => s.user);
@@ -226,6 +231,21 @@ export default function ReportsPage() {
               </div>
 
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <div className="card space-y-3">
+                  <h2 className="h3">Sales Trend</h2>
+                  <SalesTrendChart
+                    data={[...(sales?.byDay || [])]
+                      .reverse()
+                      .map((d) => ({ ...d, label: d.date }))}
+                  />
+                </div>
+                <div className="card space-y-3">
+                  <h2 className="h3">Payment Methods</h2>
+                  <PaymentSplitChart data={sales?.byMethod || []} />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <div className="card overflow-x-auto">
                   <h2 className="h3 mb-3">By Staff</h2>
                   {sales?.byStaff?.length ? (
@@ -352,6 +372,22 @@ export default function ReportsPage() {
                 </div>
               </div>
 
+              <div className="card space-y-3">
+                <h2 className="h3">Top Stock Value (Cost vs Retail)</h2>
+                <ComparisonBarChart
+                  data={(stock?.items || []).slice(0, 8).map((it) => ({
+                    name: it.sku || it.productName,
+                    costValuePaise: it.costValuePaise || 0,
+                    retailValuePaise: it.retailValuePaise || 0,
+                  }))}
+                  bars={[
+                    { dataKey: 'costValuePaise', name: 'Cost Value', color: 'var(--muted)' },
+                    { dataKey: 'retailValuePaise', name: 'Retail Value', color: 'var(--primary)' },
+                  ]}
+                  emptyText="No stock valuation data yet."
+                />
+              </div>
+
               <div className="card overflow-x-auto">
                 <h2 className="h3 mb-3">Variant Valuation</h2>
                 {stock?.items?.length ? (
@@ -399,45 +435,66 @@ export default function ReportsPage() {
               onRetry={() => profitQuery.refetch()}
             />
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <div className="card">
-                <div className="caption">Taxable Revenue</div>
-                <div className="amount text-left text-2xl font-bold mt-1">
-                  {formatINR(profit?.revenuePaise || 0)}
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="card">
+                  <div className="caption">Taxable Revenue</div>
+                  <div className="amount text-left text-2xl font-bold mt-1">
+                    {formatINR(profit?.revenuePaise || 0)}
+                  </div>
+                  <div className="caption mt-1">
+                    Gross billed: {formatINR(profit?.grossSalesPaise || 0)}
+                  </div>
                 </div>
-                <div className="caption mt-1">
-                  Gross billed: {formatINR(profit?.grossSalesPaise || 0)}
+                <div className="card">
+                  <div className="caption">Cost of Goods Sold (COGS)</div>
+                  <div className="amount text-left text-2xl font-bold mt-1">
+                    {formatINR(profit?.cogsPaise || 0)}
+                  </div>
+                </div>
+                <div className="card">
+                  <div className="caption">Gross Profit</div>
+                  <div className="amount text-left text-2xl font-bold mt-1">
+                    {formatINR(profit?.grossProfitPaise || 0)}
+                  </div>
+                </div>
+                <div className="card">
+                  <div className="caption">Expenses</div>
+                  <div className="amount text-left text-2xl font-bold mt-1">
+                    {formatINR(profit?.expensesPaise || 0)}
+                  </div>
+                </div>
+                <div className="card">
+                  <div className="caption">Net Profit</div>
+                  <div
+                    className={`amount text-left text-2xl font-bold mt-1 ${
+                      (profit?.netProfitPaise || 0) < 0
+                        ? 'text-[var(--danger)]'
+                        : 'text-[var(--success)]'
+                    }`}
+                  >
+                    {formatINR(profit?.netProfitPaise || 0)}
+                  </div>
                 </div>
               </div>
-              <div className="card">
-                <div className="caption">Cost of Goods Sold (COGS)</div>
-                <div className="amount text-left text-2xl font-bold mt-1">
-                  {formatINR(profit?.cogsPaise || 0)}
-                </div>
-              </div>
-              <div className="card">
-                <div className="caption">Gross Profit</div>
-                <div className="amount text-left text-2xl font-bold mt-1">
-                  {formatINR(profit?.grossProfitPaise || 0)}
-                </div>
-              </div>
-              <div className="card">
-                <div className="caption">Expenses</div>
-                <div className="amount text-left text-2xl font-bold mt-1">
-                  {formatINR(profit?.expensesPaise || 0)}
-                </div>
-              </div>
-              <div className="card">
-                <div className="caption">Net Profit</div>
-                <div
-                  className={`amount text-left text-2xl font-bold mt-1 ${
-                    (profit?.netProfitPaise || 0) < 0
-                      ? 'text-[var(--danger)]'
-                      : 'text-[var(--success)]'
-                  }`}
-                >
-                  {formatINR(profit?.netProfitPaise || 0)}
-                </div>
+
+              <div className="card space-y-3">
+                <h2 className="h3">Profit &amp; Loss Breakdown</h2>
+                <ComparisonBarChart
+                  data={
+                    (profit?.grossSalesPaise || 0) > 0 || (profit?.expensesPaise || 0) > 0
+                      ? [
+                          { name: 'Revenue', amountPaise: profit?.revenuePaise || 0 },
+                          { name: 'COGS', amountPaise: profit?.cogsPaise || 0 },
+                          { name: 'Gross Profit', amountPaise: profit?.grossProfitPaise || 0 },
+                          { name: 'Expenses', amountPaise: profit?.expensesPaise || 0 },
+                          { name: 'Net Profit', amountPaise: profit?.netProfitPaise || 0 },
+                        ]
+                      : []
+                  }
+                  bars={[{ dataKey: 'amountPaise', name: 'Amount', color: 'var(--primary)' }]}
+                  emptyText="No profit data in this period."
+                />
               </div>
             </div>
           )}
@@ -455,8 +512,25 @@ export default function ReportsPage() {
               onRetry={() => branchesQuery.refetch()}
             />
           ) : (
-            <div className="card overflow-x-auto">
-              <h2 className="h3 mb-3">Branch Comparison</h2>
+            <div className="space-y-6">
+              <div className="card space-y-3">
+                <h2 className="h3">Branch Sales vs Profit</h2>
+                <ComparisonBarChart
+                  data={branchRows.map((r) => ({
+                    name: r.code || r.name,
+                    salesPaise: r.salesPaise || 0,
+                    profitPaise: r.profitPaise || 0,
+                  }))}
+                  bars={[
+                    { dataKey: 'salesPaise', name: 'Sales', color: 'var(--primary)' },
+                    { dataKey: 'profitPaise', name: 'Profit', color: 'var(--success)' },
+                  ]}
+                  emptyText="No branch sales data yet."
+                />
+              </div>
+
+              <div className="card overflow-x-auto">
+                <h2 className="h3 mb-3">Branch Comparison</h2>
               <table className="table">
                 <thead>
                   <tr>
@@ -484,6 +558,7 @@ export default function ReportsPage() {
                   ))}
                 </tbody>
               </table>
+            </div>
             </div>
           )}
         </>

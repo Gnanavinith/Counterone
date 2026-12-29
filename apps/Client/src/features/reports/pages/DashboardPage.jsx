@@ -9,6 +9,11 @@ import { useBranchStore } from '@/shared/stores/branchStore.js';
 import { useAuthStore } from '@/shared/stores/authStore.js';
 import { PERMISSIONS, hasPermission } from '@/shared/constants/rbac.js';
 import { EmptyState, ErrorState, SkeletonCards, SkeletonTable } from '@/shared/components/StateViews.jsx';
+import {
+  PaymentSplitChart,
+  SalesTrendChart,
+  StockHealthChart,
+} from '@/features/reports/components/ReportCharts.jsx';
 
 export default function DashboardPage() {
   const user = useAuthStore((s) => s.user);
@@ -89,36 +94,40 @@ export default function DashboardPage() {
             </div>
           </div>
 
+          {/* Recharts Analytics */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <div className="card space-y-3 lg:col-span-2">
+              <div className="flex items-center justify-between">
+                <h2 className="h3">Last 7 Days Sales</h2>
+                <Link to="/reports" className="caption hover:text-[var(--primary)]">
+                  Full report
+                </Link>
+              </div>
+              <SalesTrendChart data={summary?.dailyTrend || []} />
+            </div>
+
+            <div className="card space-y-3">
+              <div className="flex items-center justify-between">
+                <h2 className="h3">Inventory Health</h2>
+                <Link to="/inventory/stock" className="caption hover:text-[var(--primary)]">
+                  View stock
+                </Link>
+              </div>
+              <StockHealthChart data={summary?.stockBreakdown || []} />
+            </div>
+          </div>
+
           {/* Payment Split + Low Stock */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div className="card space-y-4">
               <h2 className="h3">Today&apos;s Payment Split</h2>
-              {summary?.paymentSplit?.length ? (
-                <table className="table">
-                  <thead>
-                    <tr>
-                      <th>Method</th>
-                      <th className="amount">Amount</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {summary.paymentSplit.map((row) => (
-                      <tr key={row.method}>
-                        <td className="uppercase">{row.method.replace('_', ' ')}</td>
-                        <td className="amount">{formatINR(row.amountPaise)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              ) : (
-                <p className="caption py-4">No payments recorded today.</p>
-              )}
+              <PaymentSplitChart data={summary?.paymentSplit || []} />
             </div>
 
             <div className="card space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="h3">Low Stock Alerts</h2>
-                <Link to="/inventory" className="caption hover:text-[var(--primary)]">
+                <Link to="/inventory/stock" className="caption hover:text-[var(--primary)]">
                   View stock
                 </Link>
               </div>
