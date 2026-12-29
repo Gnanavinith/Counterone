@@ -217,16 +217,20 @@
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--primary) 30%, var(--border)) transparent;
   }
+
   .sidebar-scroll::-webkit-scrollbar {
     width: 6px;
   }
+
   .sidebar-scroll::-webkit-scrollbar-track {
     background: transparent;
   }
+
   .sidebar-scroll::-webkit-scrollbar-thumb {
     background: color-mix(in srgb, var(--primary) 26%, var(--border));
     border-radius: 999px;
   }
+
   .sidebar-scroll::-webkit-scrollbar-thumb:hover {
     background: color-mix(in srgb, var(--primary) 55%, var(--border));
   }
@@ -305,6 +309,31 @@
 
   .backdrop-enter {
     animation: fadeIn 180ms ease both;
+  }
+
+  /* Login background */
+  .auth-bg {
+    position: relative;
+    isolation: isolate;
+    min-height: 100dvh;
+    background:
+      radial-gradient(60rem 40rem at 0% 0%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 70%),
+      radial-gradient(45rem 35rem at 100% 100%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%),
+      var(--bg);
+  }
+
+  /* Faint price-tag pattern; a mask lets it follow the theme colour */
+  .auth-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--primary);
+    opacity: 0.08;
+    --tag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg transform='rotate(45 48 48)' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M48 30 L60 41 V64 H36 V41 Z'/%3E%3Ccircle cx='48' cy='41' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    -webkit-mask: var(--tag) repeat;
+    mask: var(--tag) repeat;
   }
 }
 
