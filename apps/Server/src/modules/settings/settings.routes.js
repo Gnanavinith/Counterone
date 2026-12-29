@@ -8,6 +8,7 @@ import { validate } from '../../middleware/validate.js';
 import * as settingsController from './settings.controller.js';
 
 const gstRuleSchema = z.object({
+  categoryId: z.string().trim().max(40).optional().default(''),
   hsnCode: z.string().trim().min(1).max(16),
   minPaise: z.number().int().min(0).default(0),
   maxPaise: z.number().int().min(0).nullable().optional(),

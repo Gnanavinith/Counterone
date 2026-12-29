@@ -3,6 +3,7 @@ import { COMMON_SCHEMA_OPTIONS } from '../../config/db.js';
 
 const gstRuleSchema = new mongoose.Schema(
   {
+    categoryId: { type: String, trim: true, default: '' },
     hsnCode: { type: String, required: true, trim: true, default: '*' },
     minPaise: { type: Number, default: 0, min: 0 },
     maxPaise: { type: Number, default: null },
@@ -12,8 +13,8 @@ const gstRuleSchema = new mongoose.Schema(
 );
 
 const DEFAULT_GST_RULES = [
-  { hsnCode: '*', minPaise: 0, maxPaise: 100000, gstRatePercent: 5 },
-  { hsnCode: '*', minPaise: 100001, maxPaise: null, gstRatePercent: 12 },
+  { categoryId: '', hsnCode: '*', minPaise: 0, maxPaise: 250000, gstRatePercent: 5 },
+  { categoryId: '', hsnCode: '*', minPaise: 250001, maxPaise: null, gstRatePercent: 18 },
 ];
 
 const settingsSchema = new mongoose.Schema(

@@ -20,8 +20,9 @@ const variantSchema = new mongoose.Schema(
     },
     sku: { type: String, required: true, trim: true, uppercase: true, maxlength: 64 },
     barcode: { type: String, trim: true, maxlength: 64 },
-    size: { type: String, required: true, trim: true, maxlength: 20 },
-    color: { type: String, required: true, trim: true, maxlength: 40 },
+    size: { type: String, trim: true, default: '', maxlength: 20 },
+    color: { type: String, trim: true, default: '', maxlength: 40 },
+    attributes: { type: mongoose.Schema.Types.Mixed, default: {} },
     unit: { type: String, trim: true, default: 'pcs', maxlength: 16 },
     mrpPaise: { type: Number, required: true, min: 0 },
     sellingPricePaise: { type: Number, required: true, min: 0 },
@@ -35,6 +36,9 @@ const variantSchema = new mongoose.Schema(
 );
 
 variantSchema.index({ businessId: 1, sku: 1 }, { unique: true });
-variantSchema.index({ businessId: 1, barcode: 1 }, { unique: true, sparse: true });
+variantSchema.index(
+  { businessId: 1, barcode: 1 },
+  { unique: true, partialFilterExpression: { barcode: { $type: 'string', $gt: '' } } }
+);
 
 export const Variant = mongoose.model('Variant', variantSchema);

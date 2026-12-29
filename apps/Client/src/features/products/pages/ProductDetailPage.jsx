@@ -88,8 +88,7 @@ export default function ProductDetailPage() {
                 <tr>
                   <th>SKU</th>
                   <th>Barcode</th>
-                  <th>Size</th>
-                  <th>Colour</th>
+                  <th>Variant / Attributes</th>
                   <th className="amount">MRP</th>
                   <th className="amount">Selling</th>
                   {!hideCost && <th className="amount">Cost</th>}
@@ -101,8 +100,17 @@ export default function ProductDetailPage() {
                   <tr key={v.id}>
                     <td className="font-medium">{v.sku}</td>
                     <td className="caption">{v.barcode || '—'}</td>
-                    <td>{v.size}</td>
-                    <td>{v.color}</td>
+                    <td>
+                      {[
+                        v.size,
+                        v.color,
+                        ...Object.entries(v.attributes || {})
+                          .filter(([, val]) => val)
+                          .map(([k, val]) => `${k}: ${val}`),
+                      ]
+                        .filter(Boolean)
+                        .join(' · ') || 'Single item'}
+                    </td>
                     <td className="amount">{formatINR(v.mrpPaise)}</td>
                     <td className="amount">{formatINR(v.sellingPricePaise)}</td>
                     {!hideCost && <td className="amount">{formatINR(v.costPricePaise || 0)}</td>}

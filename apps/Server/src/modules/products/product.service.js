@@ -29,19 +29,66 @@ async function buildStockMap(businessId, variantIds, branchFilter) {
   return map;
 }
 
+function mergeUniqueCaseInsensitive(existing = [], additions = []) {
+  const seen = new Set();
+  const out = [];
+  for (const val of [...existing, ...additions]) {
+    const clean = String(val || '').trim();
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(clean);
+  }
+  return out;
+}
+
+async function rememberCategoryDefaults(businessId, categoryId, { hsnCode, customSizesToSave } = {}) {
+  if (!categoryId) return;
+  const cat = await Category.findOne({ _id: categoryId, businessId });
+  if (!cat) return;
+  let dirty = false;
+  if (hsnCode && String(hsnCode).trim() && cat.defaultHsnCode !== String(hsnCode).trim()) {
+    cat.defaultHsnCode = String(hsnCode).trim();
+    dirty = true;
+  }
+  if (Array.isArray(customSizesToSave) && customSizesToSave.length) {
+    const merged = mergeUniqueCaseInsensitive(cat.customSizes || [], customSizesToSave);
+    if (merged.length !== (cat.customSizes || []).length) {
+      cat.customSizes = merged;
+      dirty = true;
+    }
+  }
+  if (dirty) await cat.save();
+}
+
 export async function listCategories(businessId) {
   const rows = await Category.find({ businessId, isActive: true }).sort({ name: 1 });
   return rows.map((r) => r.toJSON());
 }
 
-export async function createCategory(businessId, { name, parentId }) {
+export async function createCategory(businessId, { name, parentId, defaultHsnCode, customSizes }) {
   const existing = await Category.findOne({ businessId, name: name.trim() });
   if (existing) throw new ApiError(409, `Category ${name} already exists`);
   const cat = await Category.create({
     businessId,
     name: name.trim(),
     parentId: parentId || null,
+    defaultHsnCode: String(defaultHsnCode || '').trim(),
+    customSizes: mergeUniqueCaseInsensitive([], customSizes || []),
   });
+  return cat.toJSON();
+}
+
+export async function updateCategory(businessId, categoryId, updates) {
+  const cat = await Category.findOne({ _id: categoryId, businessId });
+  if (!cat) throw new ApiError(404, 'Category not found');
+  if (updates.name !== undefined) cat.name = String(updates.name).trim();
+  if (updates.defaultHsnCode !== undefined) cat.defaultHsnCode = String(updates.defaultHsnCode).trim();
+  if (Array.isArray(updates.customSizes)) {
+    cat.customSizes = mergeUniqueCaseInsensitive([], updates.customSizes);
+  }
+  await cat.save();
   return cat.toJSON();
 }
 
@@ -144,7 +191,7 @@ export async function lookupVariants(businessId, { q = '', branchFilter, role } 
   }
 
   const variants = await Variant.find(variantFilter)
-    .populate('productId', 'name hsnCode gstRatePercent unit')
+    .populate('productId', 'name hsnCode gstRatePercent unit categoryId productType customAttributes')
     .limit(40);
 
   const stockMap = await buildStockMap(
@@ -160,13 +207,17 @@ export async function lookupVariants(businessId, { q = '', branchFilter, role } 
         variantId: v._id.toString(),
         productId: v.productId._id.toString(),
         productName: v.productId.name,
+        categoryId: v.productId.categoryId?.toString() || '',
+        productType: v.productId.productType || 'size_color',
+        customAttributes: v.productId.customAttributes || [],
         hsnCode: v.productId.hsnCode || '',
         gstRatePercent: v.productId.gstRatePercent ?? 5,
         unit: v.unit || v.productId.unit || 'pcs',
         sku: v.sku,
         barcode: v.barcode || '',
-        size: v.size,
-        color: v.color,
+        size: v.size || '',
+        color: v.color || '',
+        attributes: v.attributes || {},
         mrpPaise: v.mrpPaise,
         sellingPricePaise: v.sellingPricePaise,
         wholesalePricePaise: v.wholesalePricePaise || v.sellingPricePaise,
@@ -202,9 +253,11 @@ export async function createProductWithVariants(businessId, userId, payload) {
     businessId,
     name: payload.name,
     description: payload.description,
+    productType: payload.productType || 'size_color',
+    customAttributes: payload.customAttributes || [],
     categoryId: payload.categoryId || undefined,
     brandId: payload.brandId || undefined,
-    hsnCode: payload.hsnCode,
+    hsnCode: payload.hsnCode || '',
     gstRatePercent: payload.gstRatePercent ?? 5,
     unit: payload.unit || 'pcs',
     fabric: payload.fabric,
@@ -212,21 +265,31 @@ export async function createProductWithVariants(businessId, userId, payload) {
     season: payload.season,
   });
 
+  await rememberCategoryDefaults(businessId, payload.categoryId, {
+    hsnCode: payload.hsnCode,
+    customSizesToSave: payload.customSizesToSave,
+  });
+
   const variants = await Variant.insertMany(
-    payload.variants.map((v) => ({
-      businessId,
-      productId: product._id,
-      sku: v.sku.toUpperCase(),
-      barcode: v.barcode || undefined,
-      size: v.size,
-      color: v.color,
-      unit: v.unit || payload.unit || 'pcs',
-      mrpPaise: v.mrpPaise,
-      sellingPricePaise: v.sellingPricePaise,
-      wholesalePricePaise: v.wholesalePricePaise ?? 0,
-      minWholesaleQty: v.minWholesaleQty ?? 1,
-      costPricePaise: v.costPricePaise ?? 0,
-    }))
+    payload.variants.map((v) => {
+      const doc = {
+        businessId,
+        productId: product._id,
+        sku: v.sku.toUpperCase(),
+        size: v.size || '',
+        color: v.color || '',
+        attributes: v.attributes || {},
+        unit: v.unit || payload.unit || 'pcs',
+        mrpPaise: v.mrpPaise,
+        sellingPricePaise: v.sellingPricePaise,
+        wholesalePricePaise: v.wholesalePricePaise ?? 0,
+        minWholesaleQty: v.minWholesaleQty ?? 1,
+        costPricePaise: v.costPricePaise ?? 0,
+      };
+      const cleanBarcode = String(v.barcode || '').trim();
+      if (cleanBarcode) doc.barcode = cleanBarcode;
+      return doc;
+    })
   );
 
   let targetBranchId = payload.branchId;
@@ -274,9 +337,11 @@ export async function updateProductWithVariants(businessId, userId, productId, p
       $set: {
         name: payload.name,
         description: payload.description,
+        productType: payload.productType || 'size_color',
+        customAttributes: payload.customAttributes || [],
         categoryId: payload.categoryId || undefined,
         brandId: payload.brandId || undefined,
-        hsnCode: payload.hsnCode,
+        hsnCode: payload.hsnCode || '',
         gstRatePercent: payload.gstRatePercent ?? 5,
         unit: payload.unit || 'pcs',
         fabric: payload.fabric,
@@ -288,26 +353,36 @@ export async function updateProductWithVariants(businessId, userId, productId, p
   );
   if (!product) throw new ApiError(404, 'Product not found');
 
+  await rememberCategoryDefaults(businessId, payload.categoryId, {
+    hsnCode: payload.hsnCode,
+    customSizesToSave: payload.customSizesToSave,
+  });
+
   if (Array.isArray(payload.variants) && payload.variants.length) {
     for (const v of payload.variants) {
       if (v.id) {
         const prev = await Variant.findOne({ _id: v.id, businessId, productId: product._id });
+        const cleanBarcode = String(v.barcode || '').trim();
+        const updateOp = {
+          $set: {
+            sku: v.sku.toUpperCase(),
+            size: v.size || '',
+            color: v.color || '',
+            attributes: v.attributes || {},
+            unit: v.unit || payload.unit || 'pcs',
+            mrpPaise: v.mrpPaise,
+            sellingPricePaise: v.sellingPricePaise,
+            wholesalePricePaise: v.wholesalePricePaise ?? 0,
+            minWholesaleQty: v.minWholesaleQty ?? 1,
+            costPricePaise: v.costPricePaise ?? 0,
+          },
+        };
+        if (cleanBarcode) updateOp.$set.barcode = cleanBarcode;
+        else updateOp.$unset = { barcode: 1 };
+
         await Variant.findOneAndUpdate(
           { _id: v.id, businessId, productId: product._id },
-          {
-            $set: {
-              sku: v.sku.toUpperCase(),
-              barcode: v.barcode || undefined,
-              size: v.size,
-              color: v.color,
-              unit: v.unit || payload.unit || 'pcs',
-              mrpPaise: v.mrpPaise,
-              sellingPricePaise: v.sellingPricePaise,
-              wholesalePricePaise: v.wholesalePricePaise ?? 0,
-              minWholesaleQty: v.minWholesaleQty ?? 1,
-              costPricePaise: v.costPricePaise ?? 0,
-            },
-          },
+          updateOp,
           { runValidators: true }
         );
         if (
@@ -332,20 +407,23 @@ export async function updateProductWithVariants(businessId, userId, productId, p
           });
         }
       } else {
-        await Variant.create({
+        const cleanBarcode = String(v.barcode || '').trim();
+        const createDoc = {
           businessId,
           productId: product._id,
           sku: v.sku.toUpperCase(),
-          barcode: v.barcode || undefined,
-          size: v.size,
-          color: v.color,
+          size: v.size || '',
+          color: v.color || '',
+          attributes: v.attributes || {},
           unit: v.unit || payload.unit || 'pcs',
           mrpPaise: v.mrpPaise,
           sellingPricePaise: v.sellingPricePaise,
           wholesalePricePaise: v.wholesalePricePaise ?? 0,
           minWholesaleQty: v.minWholesaleQty ?? 1,
           costPricePaise: v.costPricePaise ?? 0,
-        });
+        };
+        if (cleanBarcode) createDoc.barcode = cleanBarcode;
+        await Variant.create(createDoc);
       }
     }
   }

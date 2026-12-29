@@ -11,6 +11,7 @@ import ReturnsPage from '@/features/billing/pages/ReturnsPage.jsx';
 import ProductsPage from '@/features/products/pages/ProductsPage.jsx';
 import ProductDetailPage from '@/features/products/pages/ProductDetailPage.jsx';
 import ProductFormPage from '@/features/products/pages/ProductFormPage.jsx';
+import ProductImportPage from '@/features/products/pages/ProductImportPage.jsx';
 import StockPage from '@/features/stock/pages/StockPage.jsx';
 import TransfersPage from '@/features/stock/pages/TransfersPage.jsx';
 import InventoryHistoryPage from '@/features/stock/pages/InventoryHistoryPage.jsx';
@@ -61,6 +62,7 @@ export function renderManagerRoutes() {
       {hasPermission(ROLE, PERMISSIONS.PRODUCT_WRITE) && (
         <Route element={<RoleRoute permission={PERMISSIONS.PRODUCT_WRITE} />}>
           <Route path="/products/new" element={<ProductFormPage />} />
+          <Route path="/products/import" element={<ProductImportPage />} />
           <Route path="/products/:id/edit" element={<ProductFormPage />} />
         </Route>
       )}

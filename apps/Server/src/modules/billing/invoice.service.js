@@ -7,6 +7,7 @@ import { StockMovement } from '../inventory/stockMovement.model.js';
 import { Payment } from '../payments/payment.model.js';
 import { Customer } from '../customers/customer.model.js';
 import { Branch } from '../branches/branch.model.js';
+import { Product } from '../products/product.model.js';
 import { Variant } from '../products/variant.model.js';
 import { getSettings, resolveGstRatePercent } from '../settings/settings.service.js';
 import { nextInvoiceNumber, getFinancialYearCode } from './invoiceNumber.service.js';
@@ -79,16 +80,54 @@ export async function createInvoice(businessId, userId, payload, actorRole = 'ca
     }
   }
 
-  const itemsWithSettingsGst = payload.items.map((item) => ({
-    ...item,
-    gstRatePercent:
-      documentType === 'bill_of_supply'
-        ? 0
-        : resolveGstRatePercent(settings, {
-            hsnCode: item.hsnCode,
-            unitPricePaise: item.unitPricePaise,
-          }),
-  }));
+  const productIds = Array.from(new Set(payload.items.map((it) => String(it.productId))));
+  const productsList = await Product.find({ businessId, _id: { $in: productIds } }).select(
+    '_id categoryId hsnCode'
+  );
+  const productMap = new Map(productsList.map((p) => [p._id.toString(), p]));
+
+  // Compute each line's actual net sale price per piece (after item & proportional bill discounts)
+  const lineBases = payload.items.map((item) => {
+    const qty = Math.max(1, Math.round(item.qty || 1));
+    const unitPricePaise = Math.max(0, Math.round(item.unitPricePaise || 0));
+    const lineGross = qty * unitPricePaise;
+    const lineDiscount = Math.min(lineGross, Math.max(0, Math.round(item.discountPaise || 0)));
+    return { item, qty, lineNet: lineGross - lineDiscount };
+  });
+  const subtotalAfterItemDiscounts = lineBases.reduce((s, b) => s + b.lineNet, 0);
+  const clampedBillDiscount = Math.min(
+    subtotalAfterItemDiscounts,
+    Math.max(0, Math.round(payload.billDiscountPaise ?? 0))
+  );
+  let remainingBillDisc = clampedBillDiscount;
+
+  const itemsWithSettingsGst = lineBases.map((entry, idx) => {
+    let allocated = 0;
+    if (clampedBillDiscount > 0 && subtotalAfterItemDiscounts > 0) {
+      if (idx === lineBases.length - 1) {
+        allocated = remainingBillDisc;
+      } else {
+        allocated = Math.round((clampedBillDiscount * entry.lineNet) / subtotalAfterItemDiscounts);
+        allocated = Math.min(allocated, remainingBillDisc);
+        remainingBillDisc -= allocated;
+      }
+    }
+    const netLinePaise = Math.max(0, entry.lineNet - allocated);
+    const actualUnitPricePaise = Math.round(netLinePaise / entry.qty);
+    const prod = productMap.get(String(entry.item.productId));
+
+    return {
+      ...entry.item,
+      gstRatePercent:
+        documentType === 'bill_of_supply'
+          ? 0
+          : resolveGstRatePercent(settings, {
+              categoryId: prod?.categoryId?.toString() || '',
+              hsnCode: prod?.hsnCode || entry.item.hsnCode || '',
+              unitPricePaise: actualUnitPricePaise,
+            }),
+    };
+  });
 
   const totals = calculateInvoiceTotals({
     items: itemsWithSettingsGst,

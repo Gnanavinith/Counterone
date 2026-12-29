@@ -331,4 +331,45 @@ describe('GarmentSuite Billing, Multi-Branch RBAC, GST Rules & FY Numbering', ()
     assert.equal(accPurchaseEdit.status, 403);
     assert.equal(accSupplierEdit.status, 403);
   });
+
+  it('resolves category-scoped apparel GST slabs (<=2500 is 5%, >2500 is 18%) on actual discounted sale value', () => {
+    const settings = {
+      defaultGstRatePercent: 5,
+      gstRules: [
+        { categoryId: 'cat-apparel', hsnCode: '*', minPaise: 0, maxPaise: 250000, gstRatePercent: 5 },
+        { categoryId: 'cat-apparel', hsnCode: '*', minPaise: 250001, maxPaise: null, gstRatePercent: 18 },
+        { categoryId: 'cat-elec', hsnCode: '*', minPaise: 0, maxPaise: null, gstRatePercent: 18 },
+      ],
+    };
+
+    // Undiscounted saree at Rs.2800 -> 18%
+    assert.equal(
+      resolveGstRatePercent(settings, {
+        categoryId: 'cat-apparel',
+        hsnCode: '5007',
+        unitPricePaise: 280000,
+      }),
+      18
+    );
+
+    // Discounted saree actual net Rs.2400 -> 5%
+    assert.equal(
+      resolveGstRatePercent(settings, {
+        categoryId: 'cat-apparel',
+        hsnCode: '5007',
+        unitPricePaise: 240000,
+      }),
+      5
+    );
+
+    // Electronics category at Rs.649 -> 18%
+    assert.equal(
+      resolveGstRatePercent(settings, {
+        categoryId: 'cat-elec',
+        hsnCode: '8504',
+        unitPricePaise: 64900,
+      }),
+      18
+    );
+  });
 });

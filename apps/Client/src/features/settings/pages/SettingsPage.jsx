@@ -73,6 +73,11 @@ export default function SettingsPage() {
     queryFn: () => apiClient.get('/settings'),
   });
 
+  const categoriesQuery = useQuery({
+    queryKey: ['products', 'categories'],
+    queryFn: () => apiClient.get('/products/categories'),
+  });
+
   const employeesQuery = useQuery({
     queryKey: ['employees'],
     queryFn: () => apiClient.get('/employees'),
@@ -110,6 +115,7 @@ export default function SettingsPage() {
       });
       setGstRules(
         (s.gstRules || []).map((r) => ({
+          categoryId: r.categoryId || '',
           hsnCode: r.hsnCode || '*',
           minRupees: fromPaise(r.minPaise || 0),
           maxRupees: r.maxPaise !== null && r.maxPaise !== undefined ? fromPaise(r.maxPaise) : '',
@@ -185,6 +191,7 @@ export default function SettingsPage() {
       invoiceFooterGreeting: settingsForm.invoiceFooterGreeting,
       invoiceTerms: settingsForm.invoiceTerms,
       gstRules: gstRules.map((r) => ({
+        categoryId: r.categoryId || '',
         hsnCode: r.hsnCode.trim() || '*',
         minPaise: toPaise(r.minRupees || 0),
         maxPaise: r.maxRupees === '' ? null : toPaise(r.maxRupees),
@@ -425,30 +432,48 @@ export default function SettingsPage() {
             <div className="card space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="h3">GST Rules by HSN &amp; Price Slab</h2>
+                  <h2 className="h3">GST Rules by Category, HSN &amp; Price Slab</h2>
                   <p className="caption">
-                    Use <code>*</code> for all HSN codes, or enter a specific HSN prefix.
+                    Applied at billing on actual net sale value per piece (e.g. apparel up to
+                    ₹2,500 = 5%, above = 18%). Use <code>*</code> for any HSN.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setGstRules((prev) => [
-                      ...prev,
-                      { hsnCode: '*', minRupees: '0', maxRupees: '', gstRatePercent: '5' },
-                    ])
-                  }
-                  className="btn"
-                >
-                  <Plus size={18} strokeWidth={1.75} />
-                  <span>Add Slab</span>
-                </button>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setGstRules((prev) => [
+                        ...prev,
+                        { categoryId: '', hsnCode: '*', minRupees: '0', maxRupees: '2500.00', gstRatePercent: '5' },
+                        { categoryId: '', hsnCode: '*', minRupees: '2500.01', maxRupees: '', gstRatePercent: '18' },
+                      ])
+                    }
+                    className="btn"
+                  >
+                    <Plus size={18} strokeWidth={1.75} />
+                    <span>Apparel ₹2,500 Preset</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setGstRules((prev) => [
+                        ...prev,
+                        { categoryId: '', hsnCode: '*', minRupees: '0', maxRupees: '', gstRatePercent: '5' },
+                      ])
+                    }
+                    className="btn"
+                  >
+                    <Plus size={18} strokeWidth={1.75} />
+                    <span>Add Slab</span>
+                  </button>
+                </div>
               </div>
 
               <div className="overflow-x-auto">
                 <table className="table">
                   <thead>
                     <tr>
+                      <th>Category</th>
                       <th>HSN Code</th>
                       <th className="amount">Min Price (₹)</th>
                       <th className="amount">Max Price (₹)</th>
@@ -459,6 +484,26 @@ export default function SettingsPage() {
                   <tbody>
                     {gstRules.map((rule, idx) => (
                       <tr key={idx}>
+                        <td>
+                          <select
+                            value={rule.categoryId || ''}
+                            onChange={(e) =>
+                              setGstRules((prev) =>
+                                prev.map((r, i) =>
+                                  i === idx ? { ...r, categoryId: e.target.value } : r
+                                )
+                              )
+                            }
+                            className="input min-w-[140px]"
+                          >
+                            <option value="">All Categories</option>
+                            {(categoriesQuery.data?.data?.categories || []).map((c) => (
+                              <option key={c.id} value={c.id}>
+                                {c.name}
+                              </option>
+                            ))}
+                          </select>
+                        </td>
                         <td>
                           <input
                             value={rule.hsnCode}

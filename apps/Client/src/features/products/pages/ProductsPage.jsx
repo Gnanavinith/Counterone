@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Plus, Printer, Search, Shirt, Trash2, X } from 'lucide-react';
+import { FileSpreadsheet, Plus, Printer, Search, Shirt, Trash2, X } from 'lucide-react';
 import DashboardLayout from '@/shared/layouts/DashboardLayout.jsx';
 import { apiClient } from '@/shared/services/axios.js';
 import { formatINR } from '@/shared/utils/format.js';
@@ -52,8 +52,8 @@ export default function ProductsPage() {
       }
     >
       <div className="space-y-4">
-        <div className="card">
-          <div className="relative">
+        <div className="card flex flex-wrap items-center gap-3">
+          <div className="relative flex-1 min-w-[220px]">
             <Search
               size={18}
               strokeWidth={1.75}
@@ -67,6 +67,12 @@ export default function ProductsPage() {
               className="input pl-10"
             />
           </div>
+          {canWrite && (
+            <Link to="/products/import" className="btn">
+              <FileSpreadsheet size={18} strokeWidth={1.75} />
+              <span>Import Excel</span>
+            </Link>
+          )}
         </div>
 
         {productsQuery.isLoading ? (
@@ -104,8 +110,20 @@ export default function ProductsPage() {
               <tbody>
                 {products.map((product) => {
                   const first = product.variants?.[0];
-                  const sizes = [...new Set((product.variants || []).map((v) => v.size))].join(', ');
-                  const colors = [...new Set((product.variants || []).map((v) => v.color))].join(', ');
+                  const sizes = [...new Set((product.variants || []).map((v) => v.size).filter(Boolean))].join(', ');
+                  const colors = [...new Set((product.variants || []).map((v) => v.color).filter(Boolean))].join(', ');
+                  const attrPreview = (product.variants || [])
+                    .flatMap((v) =>
+                      Object.entries(v.attributes || {})
+                        .filter(([, val]) => val)
+                        .map(([k, val]) => `${k}: ${val}`)
+                    )
+                    .slice(0, 3)
+                    .join(', ');
+                  const variantSummary =
+                    product.productType === 'single'
+                      ? 'Single item'
+                      : [sizes, colors, attrPreview].filter(Boolean).join(' · ') || '—';
                   return (
                     <tr key={product.id}>
                       <td>
@@ -126,9 +144,7 @@ export default function ProductsPage() {
                       </td>
                       <td>
                         <div>{product.variants?.length || 0} variants</div>
-                        <div className="caption truncate max-w-[180px]">
-                          {sizes} · {colors}
-                        </div>
+                        <div className="caption truncate max-w-[180px]">{variantSummary}</div>
                       </td>
                       <td className="amount">{first ? formatINR(first.sellingPricePaise) : '—'}</td>
                       <td className="amount">

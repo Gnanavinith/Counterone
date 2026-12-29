@@ -47,6 +47,7 @@ export function renderAccountantRoutes() {
         <Route element={<RoleRoute permission={PERMISSIONS.PRODUCT_READ} />}>
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/products/new" element={<RoleRoute permission={PERMISSIONS.PRODUCT_WRITE} />} />
+          <Route path="/products/import" element={<RoleRoute permission={PERMISSIONS.PRODUCT_WRITE} />} />
           <Route path="/products/:id" element={<ProductDetailPage />} />
         </Route>
       )}

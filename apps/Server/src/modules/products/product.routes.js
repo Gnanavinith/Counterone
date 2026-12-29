@@ -10,6 +10,15 @@ import * as productController from './product.controller.js';
 const nameSchema = z.object({
   name: z.string().trim().min(1).max(100),
   parentId: z.string().optional(),
+  defaultHsnCode: z.string().trim().max(16).optional(),
+  customSizes: z.array(z.string().trim().min(1).max(20)).optional(),
+});
+
+const updateCategorySchema = nameSchema.partial();
+
+const importPayloadSchema = z.object({
+  branchId: z.string().optional(),
+  rows: z.array(z.record(z.any())).min(1),
 });
 
 const router = Router();
@@ -21,6 +30,24 @@ router.post(
   authorize(PERMISSIONS.PRODUCT_WRITE),
   validate(nameSchema),
   productController.createCategory
+);
+router.patch(
+  '/categories/:id',
+  authorize(PERMISSIONS.PRODUCT_WRITE),
+  validate(updateCategorySchema),
+  productController.updateCategory
+);
+router.post(
+  '/import/preview',
+  authorize(PERMISSIONS.PRODUCT_WRITE),
+  validate(importPayloadSchema),
+  productController.previewImport
+);
+router.post(
+  '/import',
+  authorize(PERMISSIONS.PRODUCT_WRITE),
+  validate(importPayloadSchema),
+  productController.executeImport
 );
 router.get('/brands', authorize(PERMISSIONS.PRODUCT_READ), productController.listBrands);
 router.post(

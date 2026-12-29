@@ -6,6 +6,12 @@ const productSchema = new mongoose.Schema(
     ...TENANT_BASE_FIELDS,
     name: { type: String, required: true, trim: true, maxlength: 160 },
     description: { type: String, trim: true, maxlength: 1000 },
+    productType: {
+      type: String,
+      enum: ['single', 'size_color', 'custom'],
+      default: 'size_color',
+    },
+    customAttributes: { type: [String], default: [] },
     categoryId: { type: mongoose.Schema.Types.ObjectId, ref: 'Category' },
     brandId: { type: mongoose.Schema.Types.ObjectId, ref: 'Brand' },
     hsnCode: { type: String, trim: true, maxlength: 8 },

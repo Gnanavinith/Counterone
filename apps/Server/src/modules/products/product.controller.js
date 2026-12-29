@@ -2,6 +2,7 @@ import { asyncHandler } from '../../utils/asyncHandler.js';
 import { sendSuccess } from '../../utils/apiResponse.js';
 import { resolveBranchFilter } from '../../middleware/tenantScope.js';
 import * as productService from './product.service.js';
+import * as bulkImportService from './bulkImport.service.js';
 
 export const listCategories = asyncHandler(async (req, res) => {
   const categories = await productService.listCategories(req.tenant.businessId);
@@ -11,6 +12,32 @@ export const listCategories = asyncHandler(async (req, res) => {
 export const createCategory = asyncHandler(async (req, res) => {
   const category = await productService.createCategory(req.tenant.businessId, req.body);
   return sendSuccess(res, { statusCode: 201, message: 'Category created', data: { category } });
+});
+
+export const updateCategory = asyncHandler(async (req, res) => {
+  const category = await productService.updateCategory(
+    req.tenant.businessId,
+    req.params.id,
+    req.body
+  );
+  return sendSuccess(res, { statusCode: 200, message: 'Category updated', data: { category } });
+});
+
+export const previewImport = asyncHandler(async (req, res) => {
+  const result = await bulkImportService.previewProductImport(
+    req.tenant.businessId,
+    req.body.rows || []
+  );
+  return sendSuccess(res, { statusCode: 200, message: 'Import preview ready', data: result });
+});
+
+export const executeImport = asyncHandler(async (req, res) => {
+  const result = await bulkImportService.executeProductImport(
+    req.tenant.businessId,
+    req.user.id,
+    req.body
+  );
+  return sendSuccess(res, { statusCode: 201, message: 'Products imported', data: result });
 });
 
 export const listBrands = asyncHandler(async (req, res) => {

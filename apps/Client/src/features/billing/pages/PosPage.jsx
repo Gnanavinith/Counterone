@@ -220,12 +220,23 @@ export default function PosPage() {
       if (idx >= 0) {
         return prev.map((x, i) => (i === idx ? { ...x, qty: x.qty + 1 } : x));
       }
+      const attrLabel = [
+        variant.size,
+        variant.color,
+        ...Object.entries(variant.attributes || {})
+          .filter(([, val]) => val)
+          .map(([k, val]) => `${k}: ${val}`),
+      ]
+        .filter(Boolean)
+        .join(', ');
+
       return [
         ...prev,
         {
           productId: variant.productId,
           variantId: variant.variantId,
-          name: `${variant.productName} (${variant.size}, ${variant.color})`,
+          categoryId: variant.categoryId || '',
+          name: attrLabel ? `${variant.productName} (${attrLabel})` : variant.productName,
           sku: variant.sku,
           size: variant.size,
           color: variant.color,
