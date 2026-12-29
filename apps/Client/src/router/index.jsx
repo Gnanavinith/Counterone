@@ -23,7 +23,7 @@ import StaffRolesPage from '@/features/staff/pages/StaffRolesPage.jsx';
 import CustomersPage from '@/features/customers/pages/CustomersPage.jsx';
 import CustomerDetailPage from '@/features/customers/pages/CustomerDetailPage.jsx';
 import ReturnsPage from '@/features/billing/pages/ReturnsPage.jsx';
-import BranchesPage from '../pages/BranchesPage.jsx';
+import BranchesPage from '@/features/branches/pages/BranchesPage.jsx';
 import ReportsPage from '../pages/ReportsPage.jsx';
 import SettingsPage from '../pages/SettingsPage.jsx';
 
