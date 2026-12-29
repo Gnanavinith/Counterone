@@ -25,7 +25,7 @@ import CustomerDetailPage from '@/features/customers/pages/CustomerDetailPage.js
 import ReturnsPage from '@/features/billing/pages/ReturnsPage.jsx';
 import BranchesPage from '@/features/branches/pages/BranchesPage.jsx';
 import ReportsPage from '@/features/reports/pages/ReportsPage.jsx';
-import SettingsPage from '../pages/SettingsPage.jsx';
+import SettingsPage from '@/features/settings/pages/SettingsPage.jsx';
 
 export default function AppRouter() {
   return (
