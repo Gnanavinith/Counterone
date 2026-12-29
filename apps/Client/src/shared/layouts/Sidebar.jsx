@@ -67,20 +67,14 @@ function SidebarContent({ onNavigate }) {
     }
   };
 
-  const initials = (user?.name || 'U')
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0].toUpperCase())
-    .join('');
-
   return (
     <>
-      <div className="flex min-h-16 items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
+      <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
         <div className="min-w-0">
           <BrandLogo />
           <div className="caption mt-1 truncate">
-            {business?.tradeName || business?.name || 'Retail & Wholesale'}
+            {business?.tradeName || business?.name || 'Retail & Wholesale'} ·{' '}
+            {ROLE_LABELS[user?.role] || 'Staff'}
           </div>
         </div>
         {onNavigate && (
@@ -88,20 +82,14 @@ function SidebarContent({ onNavigate }) {
             type="button"
             onClick={onNavigate}
             aria-label="Close menu"
-            className="btn shrink-0 px-2.5 md:hidden"
+            className="btn md:hidden"
           >
             <X size={18} strokeWidth={1.75} />
           </button>
         )}
       </div>
 
-      <nav
-        className="sidebar-scroll flex-1 space-y-1 overflow-y-auto px-3 py-3"
-        aria-label="Primary navigation"
-      >
-        <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
-          Menu
-        </div>
+      <nav className="sidebar-scroll flex-1 space-y-1 overflow-y-auto p-3" aria-label="Primary navigation">
         {visibleStructure.map((entry) => {
           const Icon = entry.icon;
           if (entry.type === 'link') {
@@ -127,23 +115,22 @@ function SidebarContent({ onNavigate }) {
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => toggleGroup(entry.key)}
-                className={`nav-item w-full justify-between ${
-                  hasActiveChild ? 'bg-[var(--primary)]/6 font-semibold text-[var(--text)]' : ''
-                }`}
+                className={`nav-item w-full justify-between ${hasActiveChild ? 'font-semibold text-[var(--text)]' : ''
+                  }`}
               >
                 <span className="flex items-center gap-3">
                   <Icon size={18} strokeWidth={1.75} />
                   <span>{entry.label}</span>
                 </span>
                 {isOpen ? (
-                  <ChevronDown size={16} strokeWidth={1.75} className="text-[var(--muted)]" />
+                  <ChevronDown size={18} strokeWidth={1.75} />
                 ) : (
-                  <ChevronRight size={16} strokeWidth={1.75} className="text-[var(--muted)]" />
+                  <ChevronRight size={18} strokeWidth={1.75} />
                 )}
               </button>
 
               {isOpen && (
-                <div className="submenu-enter ml-5 space-y-0.5 border-l-2 border-[var(--border)] pl-2.5">
+                <div className="submenu-enter ml-6 space-y-0.5 border-l border-[var(--border)] pl-2">
                   {entry.children.map((child) => {
                     const active = isChildActive(location.pathname, child);
                     return (
@@ -152,7 +139,7 @@ function SidebarContent({ onNavigate }) {
                         to={child.to}
                         end={Boolean(child.end)}
                         onClick={onNavigate}
-                        className={() => `nav-item min-h-[38px] text-sm ${active ? 'active' : ''}`}
+                        className={() => `nav-item text-sm ${active ? 'active' : ''}`}
                       >
                         <span>{child.label}</span>
                       </NavLink>
@@ -165,26 +152,12 @@ function SidebarContent({ onNavigate }) {
         })}
       </nav>
 
-      <div className="border-t border-[var(--border)] bg-[var(--bg)]/50 p-3 space-y-2.5">
-        <div className="flex items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--primary)]/12 text-xs font-bold text-[var(--primary)]">
-            {initials}
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-1.5">
-              <span className="truncate text-sm font-semibold">{user?.name || 'User'}</span>
-              <span className="badge shrink-0 text-[var(--primary)]">
-                {ROLE_LABELS[user?.role] || 'Staff'}
-              </span>
-            </div>
-            <div className="caption truncate">{user?.email}</div>
-          </div>
+      <div className="border-t border-[var(--border)] p-3">
+        <div className="mb-2 px-3">
+          <div className="truncate text-sm font-semibold">{user?.name || 'User'}</div>
+          <div className="caption truncate">{user?.email}</div>
         </div>
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="btn w-full justify-start hover:border-[var(--danger)] hover:text-[var(--danger)]"
-        >
+        <button type="button" onClick={handleLogout} className="btn w-full justify-start">
           <LogOut size={18} strokeWidth={1.75} />
           <span>Sign out</span>
         </button>
