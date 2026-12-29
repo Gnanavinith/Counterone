@@ -8,6 +8,7 @@ import { Inventory } from '../inventory/inventory.model.js';
 import { StockMovement } from '../inventory/stockMovement.model.js';
 import { withTransaction } from '../../utils/withTransaction.js';
 import { ApiError } from '../../utils/ApiError.js';
+import { syncLowStockAlert } from '../notifications/notification.service.js';
 
 export async function listPurchases(businessId, { branchFilter } = {}) {
   const filter = { businessId };
@@ -114,6 +115,18 @@ export async function createPurchase(businessId, userId, payload, actorRole) {
         ],
         { session }
       );
+
+      await syncLowStockAlert(
+        {
+          businessId,
+          branchId: payload.branchId,
+          variantId: item.variantId,
+          productId: item.productId,
+          quantity: inv.quantity,
+          reorderLevel: inv.reorderLevel,
+        },
+        { session }
+      );
     }
 
     const dueDelta = Math.max(0, totalPaise - paidPaise);
@@ -167,6 +180,18 @@ export async function createPurchaseReturn(businessId, userId, purchaseId, { rea
             createdBy: userId,
           },
         ],
+        { session }
+      );
+
+      await syncLowStockAlert(
+        {
+          businessId,
+          branchId: purchase.branchId,
+          variantId: item.variantId,
+          productId: inv.productId,
+          quantity: inv.quantity,
+          reorderLevel: inv.reorderLevel,
+        },
         { session }
       );
     }

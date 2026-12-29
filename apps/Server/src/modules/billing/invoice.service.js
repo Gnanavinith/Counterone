@@ -14,6 +14,7 @@ import { nextInvoiceNumber, getFinancialYearCode } from './invoiceNumber.service
 import { logAudit } from '../audit/audit.service.js';
 import { withTransaction } from '../../utils/withTransaction.js';
 import { ApiError } from '../../utils/ApiError.js';
+import { createNotification, syncLowStockAlert } from '../notifications/notification.service.js';
 
 export async function listInvoices(
   businessId,
@@ -354,6 +355,20 @@ export async function createInvoice(businessId, userId, payload, actorRole = 'ca
         ],
         { session }
       );
+
+      await syncLowStockAlert(
+        {
+          businessId,
+          branchId: payload.branchId,
+          variantId: item.variantId,
+          productId: item.productId,
+          quantity: inv.quantity,
+          reorderLevel: inv.reorderLevel,
+          itemName: item.name,
+          sku: item.sku,
+        },
+        { session }
+      );
     }
 
     for (const p of paymentsList) {
@@ -423,6 +438,21 @@ export async function createInvoice(businessId, userId, payload, actorRole = 'ca
         },
         session,
       });
+
+      await createNotification(
+        {
+          businessId,
+          branchId: payload.branchId,
+          type: 'approval',
+          requiredPermission: PERMISSIONS.CREDIT_APPROVE,
+          title: `Credit limit overridden: ${invoiceNumber}`,
+          message: `Approved ₹${(creditPaise / 100).toLocaleString('en-IN')} over limit`,
+          link: `/invoices/${invoice._id}`,
+          entityType: 'Invoice',
+          entityId: invoice._id,
+        },
+        { session }
+      );
     }
 
     return invoice.toJSON();
@@ -490,6 +520,20 @@ export async function cancelInvoice(businessId, userId, invoiceId, { reason }) {
           ],
           { session }
         );
+
+        await syncLowStockAlert(
+          {
+            businessId,
+            branchId: invoice.branchId,
+            variantId: item.variantId,
+            productId: inv.productId,
+            quantity: inv.quantity,
+            reorderLevel: inv.reorderLevel,
+            itemName: item.name,
+            sku: item.sku,
+          },
+          { session }
+        );
       }
     }
 
@@ -517,6 +561,21 @@ export async function cancelInvoice(businessId, userId, invoiceId, { reason }) {
       details: { invoiceNumber: invoice.invoiceNumber, reason },
       session,
     });
+
+    await createNotification(
+      {
+        businessId,
+        branchId: invoice.branchId,
+        type: 'bill_cancelled',
+        requiredPermission: PERMISSIONS.INVOICE_READ,
+        title: `Bill cancelled: ${invoice.invoiceNumber}`,
+        message: reason || 'Cancelled bill',
+        link: `/invoices/${invoice._id}`,
+        entityType: 'Invoice',
+        entityId: invoice._id,
+      },
+      { session }
+    );
 
     return invoice.toJSON();
   });

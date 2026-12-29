@@ -7,6 +7,8 @@ const router = Router();
 router.use(authenticate, tenantScope);
 
 router.get('/', notificationController.list);
+router.get('/unread-count', notificationController.unreadCount);
 router.patch('/read-all', notificationController.markAllRead);
+router.patch('/:id/read', notificationController.markRead);
 
 export default router;

@@ -1,9 +1,11 @@
+import { PERMISSIONS } from '@garment-suite/shared';
 import { StockTransfer } from './transfer.model.js';
 import { Inventory } from './inventory.model.js';
 import { StockMovement } from './stockMovement.model.js';
 import { withTransaction } from '../../utils/withTransaction.js';
 import { logAudit } from '../audit/audit.service.js';
 import { ApiError } from '../../utils/ApiError.js';
+import { createNotification, syncLowStockAlert } from '../notifications/notification.service.js';
 
 export async function listTransfers(businessId, { branchFilter } = {}) {
   const filter = { businessId };
@@ -35,6 +37,18 @@ export async function requestTransfer(businessId, userId, payload) {
     requestedBy: userId,
     status: 'requested',
   });
+  await createNotification({
+    businessId,
+    branchId: payload.fromBranchId,
+    branchIds: [payload.fromBranchId, payload.toBranchId],
+    type: 'approval',
+    requiredPermission: PERMISSIONS.TRANSFER_MANAGE,
+    title: `Transfer approval needed: ${transferNumber}`,
+    message: `${payload.items?.length || 0} item(s) requested`,
+    link: '/inventory/transfers',
+    entityType: 'StockTransfer',
+    entityId: doc._id,
+  });
   return doc.toJSON();
 }
 
@@ -47,6 +61,18 @@ export async function approveTransfer(businessId, userId, transferId) {
   doc.status = 'approved';
   doc.approvedBy = userId;
   await doc.save();
+  await createNotification({
+    businessId,
+    branchId: doc.fromBranchId,
+    branchIds: [doc.fromBranchId, doc.toBranchId],
+    type: 'transfer',
+    requiredPermission: PERMISSIONS.INVENTORY_READ,
+    title: `Transfer approved: ${doc.transferNumber}`,
+    message: 'Ready for dispatch',
+    link: '/inventory/transfers',
+    entityType: 'StockTransfer',
+    entityId: doc._id,
+  });
   return doc.toJSON();
 }
 
@@ -88,12 +114,41 @@ export async function dispatchTransfer(businessId, userId, transferId) {
         ],
         { session }
       );
+
+      await syncLowStockAlert(
+        {
+          businessId,
+          branchId: doc.fromBranchId,
+          variantId: item.variantId,
+          productId: item.productId,
+          quantity: inv.quantity,
+          reorderLevel: inv.reorderLevel,
+          itemName: item.name,
+          sku: item.sku,
+        },
+        { session }
+      );
     }
 
     doc.status = 'dispatched';
     doc.dispatchedBy = userId;
     doc.dispatchedAt = new Date();
     await doc.save({ session });
+    await createNotification(
+      {
+        businessId,
+        branchId: doc.toBranchId,
+        branchIds: [doc.fromBranchId, doc.toBranchId],
+        type: 'transfer',
+        requiredPermission: PERMISSIONS.INVENTORY_READ,
+        title: `Transfer dispatched: ${doc.transferNumber}`,
+        message: `${doc.items?.length || 0} item(s) in transit`,
+        link: '/inventory/transfers',
+        entityType: 'StockTransfer',
+        entityId: doc._id,
+      },
+      { session }
+    );
     return doc.toJSON();
   });
 }
@@ -157,6 +212,20 @@ export async function receiveTransfer(businessId, userId, transferId, { received
           ],
           { session }
         );
+
+        await syncLowStockAlert(
+          {
+            businessId,
+            branchId: doc.toBranchId,
+            variantId: item.variantId,
+            productId: item.productId,
+            quantity: destInv.quantity,
+            reorderLevel: destInv.reorderLevel,
+            itemName: item.name,
+            sku: item.sku,
+          },
+          { session }
+        );
       }
     }
 
@@ -165,6 +234,7 @@ export async function receiveTransfer(businessId, userId, transferId, { received
     doc.receivedAt = new Date();
     await doc.save({ session });
 
+    const shortages = doc.items.filter((i) => i.shortageQty > 0);
     await logAudit({
       businessId,
       branchId: doc.toBranchId,
@@ -174,10 +244,32 @@ export async function receiveTransfer(businessId, userId, transferId, { received
       entityId: doc._id,
       details: {
         transferNumber: doc.transferNumber,
-        shortages: doc.items.filter((i) => i.shortageQty > 0),
+        shortages,
       },
       session,
     });
+
+    await createNotification(
+      {
+        businessId,
+        branchId: doc.toBranchId,
+        branchIds: [doc.fromBranchId, doc.toBranchId],
+        type: 'transfer',
+        requiredPermission: PERMISSIONS.INVENTORY_READ,
+        title:
+          shortages.length > 0
+            ? `Transfer received with shortage: ${doc.transferNumber}`
+            : `Transfer received: ${doc.transferNumber}`,
+        message:
+          shortages.length > 0
+            ? `${shortages.length} item(s) had shortage`
+            : `${doc.items?.length || 0} item(s) added to stock`,
+        link: '/inventory/transfers',
+        entityType: 'StockTransfer',
+        entityId: doc._id,
+      },
+      { session }
+    );
 
     return doc.toJSON();
   });

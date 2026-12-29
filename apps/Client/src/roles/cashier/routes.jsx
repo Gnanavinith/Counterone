@@ -12,6 +12,7 @@ import TransfersPage from '@/features/stock/pages/TransfersPage.jsx';
 import InventoryHistoryPage from '@/features/stock/pages/InventoryHistoryPage.jsx';
 import CustomersPage from '@/features/customers/pages/CustomersPage.jsx';
 import CustomerDetailPage from '@/features/customers/pages/CustomerDetailPage.jsx';
+import NotificationsPage from '@/features/notifications/pages/NotificationsPage.jsx';
 
 const ROLE = ROLES.CASHIER;
 
@@ -56,6 +57,7 @@ export function renderCashierRoutes() {
         </Route>
       )}
 
+      <Route path="/notifications" element={<NotificationsPage />} />
       <Route path="*" element={<Navigate to={getDefaultRouteForRole(ROLE)} replace />} />
     </>
   );

@@ -12,6 +12,7 @@ import InventoryHistoryPage from '@/features/stock/pages/InventoryHistoryPage.js
 import PurchasesPage from '@/features/purchasing/pages/PurchasesPage.jsx';
 import SuppliersPage from '@/features/purchasing/pages/SuppliersPage.jsx';
 import SupplierDetailPage from '@/features/purchasing/pages/SupplierDetailPage.jsx';
+import NotificationsPage from '@/features/notifications/pages/NotificationsPage.jsx';
 
 const ROLE = ROLES.INVENTORY_CLERK;
 
@@ -51,6 +52,7 @@ export function renderInventoryRoutes() {
         </Route>
       )}
 
+      <Route path="/notifications" element={<NotificationsPage />} />
       <Route path="*" element={<Navigate to={getDefaultRouteForRole(ROLE)} replace />} />
     </>
   );

@@ -1,4 +1,6 @@
+import { PERMISSIONS } from '@garment-suite/shared';
 import { SyncOperation } from './syncOperation.model.js';
+import { createNotification } from '../notifications/notification.service.js';
 import { createInvoice } from '../billing/invoice.service.js';
 import { recordPayment } from '../payments/payment.service.js';
 import { createCustomer } from '../customers/customer.service.js';
@@ -54,9 +56,21 @@ export async function pushOperations(businessId, userId, { deviceId, operations 
 
       results.push({ clientUuid: op.clientUuid, status: 'applied', serverId });
     } catch (err) {
+      const isDuplicate = err.statusCode === 409;
+      if (!isDuplicate) {
+        await createNotification({
+          businessId,
+          branchId: op.payload?.branchId,
+          type: 'sync_failure',
+          requiredPermission: PERMISSIONS.INVOICE_CREATE,
+          title: `Offline sync failed (${op.entity})`,
+          message: err.message || 'Operation failed during sync',
+          link: '/pos',
+        });
+      }
       results.push({
         clientUuid: op.clientUuid,
-        status: err.statusCode === 409 ? 'duplicate' : 'failed',
+        status: isDuplicate ? 'duplicate' : 'failed',
         error: err.message,
       });
     }

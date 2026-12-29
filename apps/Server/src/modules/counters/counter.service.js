@@ -1,8 +1,10 @@
+import { PERMISSIONS } from '@garment-suite/shared';
 import { CounterSession } from './counterSession.model.js';
 import { Payment } from '../payments/payment.model.js';
 import { SalesReturn } from '../returns/return.model.js';
 import { Invoice } from '../billing/invoice.model.js';
 import { ApiError } from '../../utils/ApiError.js';
+import { createNotification } from '../notifications/notification.service.js';
 
 async function computeExpectedCashPaise(session) {
   const branchInvoices = await Invoice.find({
@@ -110,6 +112,25 @@ export async function closeCounter(
   session.status = 'closed';
   session.closedAt = new Date();
   await session.save();
+
+  if (differencePaise !== 0) {
+    const absRs = (Math.abs(differencePaise) / 100).toLocaleString('en-IN', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    const kind = differencePaise > 0 ? 'excess' : 'shortage';
+    await createNotification({
+      businessId,
+      branchId: session.branchId,
+      type: 'counter_mismatch',
+      requiredPermission: PERMISSIONS.COUNTER_MANAGE,
+      title: `Counter cash ${kind}: ${session.counterName}`,
+      message: `${kind === 'excess' ? 'Excess' : 'Short'} by ₹${absRs}`,
+      link: '/pos',
+      entityType: 'CounterSession',
+      entityId: session._id,
+    });
+  }
 
   return session.toJSON();
 }

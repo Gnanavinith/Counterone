@@ -9,6 +9,7 @@ import { resolveGstRatePercent } from '../src/modules/settings/settings.service.
 import { getFinancialYearCode } from '../src/modules/billing/invoiceNumber.service.js';
 import { assertSeedEnvironmentAllowed } from '../src/database/seeds/seed.config.js';
 import { sendSuccess } from '../src/utils/apiResponse.js';
+import { buildVisibilityFilter } from '../src/modules/notifications/notification.service.js';
 
 describe('GarmentSuite Billing, Multi-Branch RBAC, GST Rules & FY Numbering', () => {
   it('resolves GST rates by HSN and price slab from Settings without hardcoding', () => {
@@ -371,5 +372,59 @@ describe('GarmentSuite Billing, Multi-Branch RBAC, GST Rules & FY Numbering', ()
       }),
       18
     );
+  });
+
+  it('enforces notification RBAC permissions, per-user read filter, and branch scope on the server', async () => {
+    const app = createApp();
+    const cashierToken = signAccessToken({
+      _id: '507f1f77bcf86cd799439011',
+      businessId: '507f1f77bcf86cd799439001',
+      branchIds: ['507f1f77bcf86cd799439021'],
+      role: ROLES.CASHIER,
+    });
+
+    const [unauthRes, crossBranchRes, crossBranchReadAll] = await Promise.all([
+      request(app).get('/api/v1/notifications/unread-count'),
+      request(app)
+        .get('/api/v1/notifications?branchId=507f1f77bcf86cd799439022')
+        .set('Authorization', `Bearer ${cashierToken}`),
+      request(app)
+        .patch('/api/v1/notifications/read-all?branchId=507f1f77bcf86cd799439022')
+        .set('Authorization', `Bearer ${cashierToken}`),
+    ]);
+
+    assert.equal(unauthRes.status, 401);
+    assert.equal(crossBranchRes.status, 403);
+    assert.equal(crossBranchReadAll.status, 403);
+
+    const cashierUnreadFilter = buildVisibilityFilter({
+      businessId: '507f1f77bcf86cd799439001',
+      tenant: {
+        businessId: '507f1f77bcf86cd799439001',
+        branchIds: ['507f1f77bcf86cd799439021'],
+        allBranches: false,
+      },
+      role: ROLES.CASHIER,
+      filter: 'unread',
+      userId: '507f1f77bcf86cd799439011',
+    });
+
+    const serialized = JSON.stringify(cashierUnreadFilter);
+    assert.equal(serialized.includes('purchase:read'), false);
+    assert.equal(serialized.includes('transfer:manage'), false);
+    assert.equal(serialized.includes('credit:approve'), false);
+    assert.equal(serialized.includes('507f1f77bcf86cd799439021'), true);
+    assert.equal(serialized.includes('507f1f77bcf86cd799439011'), true);
+
+    const emptyBranchUserFilter = buildVisibilityFilter({
+      businessId: '507f1f77bcf86cd799439001',
+      tenant: {
+        businessId: '507f1f77bcf86cd799439001',
+        branchIds: [],
+        allBranches: false,
+      },
+      role: ROLES.CASHIER,
+    });
+    assert.equal(JSON.stringify(emptyBranchUserFilter).includes('"branchId":{"$in":[]}'), true);
   });
 });

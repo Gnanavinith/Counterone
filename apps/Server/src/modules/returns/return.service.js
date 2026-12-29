@@ -5,6 +5,7 @@ import { Inventory } from '../inventory/inventory.model.js';
 import { StockMovement } from '../inventory/stockMovement.model.js';
 import { withTransaction } from '../../utils/withTransaction.js';
 import { ApiError } from '../../utils/ApiError.js';
+import { syncLowStockAlert } from '../notifications/notification.service.js';
 
 export async function listReturns(businessId) {
   const rows = await SalesReturn.find({ businessId })
@@ -70,6 +71,18 @@ export async function createReturn(businessId, userId, payload) {
               createdBy: userId,
             },
           ],
+          { session }
+        );
+
+        await syncLowStockAlert(
+          {
+            businessId,
+            branchId: payload.branchId,
+            variantId: item.variantId,
+            productId: inv.productId,
+            quantity: inv.quantity,
+            reorderLevel: inv.reorderLevel,
+          },
           { session }
         );
       }

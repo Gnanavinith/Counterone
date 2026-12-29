@@ -26,6 +26,7 @@ import CustomerDetailPage from '@/features/customers/pages/CustomerDetailPage.js
 import BranchesPage from '@/features/branches/pages/BranchesPage.jsx';
 import BranchFormPage from '@/features/branches/pages/BranchFormPage.jsx';
 import SettingsPage from '@/features/settings/pages/SettingsPage.jsx';
+import NotificationsPage from '@/features/notifications/pages/NotificationsPage.jsx';
 
 const ROLE = ROLES.OWNER;
 
@@ -120,6 +121,7 @@ export function renderOwnerRoutes() {
         </Route>
       )}
 
+      <Route path="/notifications" element={<NotificationsPage />} />
       <Route path="*" element={<Navigate to={getDefaultRouteForRole(ROLE)} replace />} />
     </>
   );

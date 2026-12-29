@@ -2,6 +2,7 @@ import React from 'react';
 import { Menu, Store } from 'lucide-react';
 import { useAuthStore } from '@/shared/stores/authStore.js';
 import { useBranchStore } from '@/shared/stores/branchStore.js';
+import NotificationBell from '@/features/notifications/components/NotificationBell.jsx';
 
 export default function Topbar({ title = 'CounterOne', actions, onOpenMobileMenu }) {
   const branches = useAuthStore((s) => s.branches);
@@ -41,6 +42,8 @@ export default function Topbar({ title = 'CounterOne', actions, onOpenMobileMenu
             </select>
           </label>
         )}
+
+        <NotificationBell />
 
         {actions}
       </div>

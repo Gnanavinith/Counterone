@@ -20,6 +20,7 @@ import SuppliersPage from '@/features/purchasing/pages/SuppliersPage.jsx';
 import SupplierDetailPage from '@/features/purchasing/pages/SupplierDetailPage.jsx';
 import CustomersPage from '@/features/customers/pages/CustomersPage.jsx';
 import CustomerDetailPage from '@/features/customers/pages/CustomerDetailPage.jsx';
+import NotificationsPage from '@/features/notifications/pages/NotificationsPage.jsx';
 
 const ROLE = ROLES.MANAGER;
 
@@ -92,6 +93,7 @@ export function renderManagerRoutes() {
         </Route>
       )}
 
+      <Route path="/notifications" element={<NotificationsPage />} />
       <Route path="*" element={<Navigate to={getDefaultRouteForRole(ROLE)} replace />} />
     </>
   );

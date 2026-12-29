@@ -3,6 +3,7 @@ import { StockMovement } from './stockMovement.model.js';
 import { withTransaction } from '../../utils/withTransaction.js';
 import { logAudit } from '../audit/audit.service.js';
 import { ApiError } from '../../utils/ApiError.js';
+import { syncLowStockAlert } from '../notifications/notification.service.js';
 
 export async function listInventory(businessId, { branchId, role } = {}) {
   const filter = { businessId };
@@ -70,6 +71,18 @@ export async function adjustStock({
       details: { variantId, quantityDelta, balanceAfter: nextQty, notes },
       session,
     });
+
+    await syncLowStockAlert(
+      {
+        businessId,
+        branchId,
+        variantId,
+        productId: productId || inv.productId,
+        quantity: inv.quantity,
+        reorderLevel: inv.reorderLevel,
+      },
+      { session }
+    );
 
     return { inventory: inv.toJSON(), movement: movement[0].toJSON() };
   });
