@@ -11,6 +11,15 @@ export const list = asyncHandler(async (req, res) => {
   });
 });
 
+export const getById = asyncHandler(async (req, res) => {
+  const branch = await branchService.getBranchById(req.tenant.businessId, req.params.id);
+  return sendSuccess(res, {
+    statusCode: 200,
+    message: 'Branch fetched',
+    data: { branch },
+  });
+});
+
 export const create = asyncHandler(async (req, res) => {
   const branch = await branchService.createBranch(req.tenant.businessId, req.body);
   return sendSuccess(res, {

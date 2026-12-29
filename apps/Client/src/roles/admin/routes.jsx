@@ -23,6 +23,7 @@ import StaffRolesPage from '@/features/staff/pages/StaffRolesPage.jsx';
 import CustomersPage from '@/features/customers/pages/CustomersPage.jsx';
 import CustomerDetailPage from '@/features/customers/pages/CustomerDetailPage.jsx';
 import BranchesPage from '@/features/branches/pages/BranchesPage.jsx';
+import BranchFormPage from '@/features/branches/pages/BranchFormPage.jsx';
 import SettingsPage from '@/features/settings/pages/SettingsPage.jsx';
 
 const ROLE = ROLES.ADMIN;
@@ -106,6 +107,8 @@ export function renderAdminRoutes() {
       {hasPermission(ROLE, PERMISSIONS.BRANCH_MANAGE) && (
         <Route element={<RoleRoute permission={PERMISSIONS.BRANCH_MANAGE} />}>
           <Route path="/branches" element={<BranchesPage />} />
+          <Route path="/branches/new" element={<BranchFormPage />} />
+          <Route path="/branches/:id/edit" element={<BranchFormPage />} />
         </Route>
       )}
 

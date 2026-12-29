@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Building2, ChartColumn, Plus, ShieldCheck, X } from 'lucide-react';
+import { Building2, ChartColumn, Plus, ShieldCheck } from 'lucide-react';
 import DashboardLayout from '@/shared/layouts/DashboardLayout.jsx';
 import { apiClient } from '@/shared/services/axios.js';
 import { formatDateTime, formatINR } from '@/shared/utils/format.js';
@@ -15,19 +16,6 @@ export default function BranchesPage() {
   const canAudit = hasPermission(user?.role, PERMISSIONS.AUDIT_READ);
 
   const [tab, setTab] = useState('list');
-  const [modalOpen, setModalOpen] = useState(false);
-  const [editing, setEditing] = useState(null);
-  const [form, setForm] = useState({
-    name: '',
-    code: '',
-    type: 'retail',
-    gstin: '',
-    invoicePrefix: '',
-    printerPaperWidthMm: '80',
-    phone: '',
-    address: '',
-  });
-  const [errorMsg, setErrorMsg] = useState('');
 
   const branchesQuery = useQuery({
     queryKey: ['branches'],
@@ -46,19 +34,6 @@ export default function BranchesPage() {
     enabled: tab === 'audit' && canAudit,
   });
 
-  const saveMutation = useMutation({
-    mutationFn: (payload) =>
-      editing ? apiClient.patch(`/branches/${editing.id}`, payload) : apiClient.post('/branches', payload),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['branches'] });
-      queryClient.invalidateQueries({ queryKey: ['auth', 'me'] });
-      setModalOpen(false);
-      setEditing(null);
-      setErrorMsg('');
-    },
-    onError: (err) => setErrorMsg(err?.message || 'Could not save branch'),
-  });
-
   const toggleMutation = useMutation({
     mutationFn: ({ id, isActive }) => apiClient.patch(`/branches/${id}`, { isActive }),
     onSuccess: () => {
@@ -66,38 +41,6 @@ export default function BranchesPage() {
       queryClient.invalidateQueries({ queryKey: ['auth', 'me'] });
     },
   });
-
-  const openCreate = () => {
-    setEditing(null);
-    setForm({
-      name: '',
-      code: '',
-      type: 'retail',
-      gstin: '',
-      invoicePrefix: '',
-      printerPaperWidthMm: '80',
-      phone: '',
-      address: '',
-    });
-    setErrorMsg('');
-    setModalOpen(true);
-  };
-
-  const openEdit = (b) => {
-    setEditing(b);
-    setForm({
-      name: b.name || '',
-      code: b.code || '',
-      type: b.type || 'retail',
-      gstin: b.gstin || '',
-      invoicePrefix: b.invoicePrefix || '',
-      printerPaperWidthMm: String(b.printerPaperWidthMm || 80),
-      phone: b.phone || '',
-      address: b.address || '',
-    });
-    setErrorMsg('');
-    setModalOpen(true);
-  };
 
   const branches = branchesQuery.data?.data?.branches || [];
   const compareRows = compareQuery.data?.data?.branches || [];
@@ -107,10 +50,10 @@ export default function BranchesPage() {
     <DashboardLayout
       title="Branches"
       actions={
-        <button type="button" onClick={openCreate} className="btn btn-primary">
+        <Link to="/branches/new" className="btn btn-primary">
           <Plus size={18} strokeWidth={1.75} />
           <span>Add Branch</span>
-        </button>
+        </Link>
       }
     >
       {(canCompare || canAudit) && (
@@ -176,7 +119,8 @@ export default function BranchesPage() {
                       <td>
                         <div className="font-semibold">{b.name}</div>
                         <div className="caption">
-                          {b.code} {b.address ? `· ${b.address}` : ''}
+                          {b.code} {b.email ? `· ${b.email}` : ''}{' '}
+                          {b.address ? `· ${b.address}` : ''}
                         </div>
                       </td>
                       <td className="uppercase text-xs">{b.type}</td>
@@ -187,9 +131,9 @@ export default function BranchesPage() {
                       <td>{b.isActive ? 'Active' : 'Inactive'}</td>
                       <td className="text-right">
                         <div className="inline-flex gap-2">
-                          <button type="button" onClick={() => openEdit(b)} className="btn">
+                          <Link to={`/branches/${b.id}/edit`} className="btn">
                             Edit
-                          </button>
+                          </Link>
                           <button
                             type="button"
                             onClick={() =>
@@ -299,130 +243,6 @@ export default function BranchesPage() {
             </div>
           )}
         </>
-      )}
-
-      {modalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-        >
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              saveMutation.mutate({
-                name: form.name.trim(),
-                code: form.code.trim().toUpperCase(),
-                type: form.type,
-                gstin: form.gstin.trim().toUpperCase(),
-                invoicePrefix: form.invoicePrefix.trim().toUpperCase(),
-                printerPaperWidthMm: Number(form.printerPaperWidthMm) === 58 ? 58 : 80,
-                phone: form.phone.trim() || undefined,
-                address: form.address.trim() || undefined,
-              });
-            }}
-            className="card w-full max-w-lg space-y-4"
-          >
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <h2 className="h2">{editing ? 'Edit Branch' : 'Add Branch'}</h2>
-              <button
-                type="button"
-                onClick={() => setModalOpen(false)}
-                aria-label="Close"
-                className="btn"
-              >
-                <X size={18} strokeWidth={1.75} />
-              </button>
-            </div>
-            {errorMsg && <div className="text-sm text-[var(--danger)]">{errorMsg}</div>}
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="mb-1 block text-sm font-medium">Branch Name *</label>
-                <input
-                  required
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="input"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-sm font-medium">Code *</label>
-                <input
-                  required
-                  value={form.code}
-                  onChange={(e) => setForm({ ...form, code: e.target.value })}
-                  placeholder="BR2"
-                  className="input"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-sm font-medium">Type</label>
-                <select
-                  value={form.type}
-                  onChange={(e) => setForm({ ...form, type: e.target.value })}
-                  className="input"
-                >
-                  <option value="retail">Retail Store</option>
-                  <option value="warehouse">Warehouse</option>
-                </select>
-              </div>
-              <div>
-                <label className="mb-1 block text-sm font-medium">Invoice Prefix</label>
-                <input
-                  maxLength={8}
-                  value={form.invoicePrefix}
-                  onChange={(e) => setForm({ ...form, invoicePrefix: e.target.value })}
-                  placeholder="GS2"
-                  className="input"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-sm font-medium">Branch GSTIN</label>
-                <input
-                  maxLength={15}
-                  value={form.gstin}
-                  onChange={(e) => setForm({ ...form, gstin: e.target.value })}
-                  className="input"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-sm font-medium">Printer Size</label>
-                <select
-                  value={form.printerPaperWidthMm}
-                  onChange={(e) => setForm({ ...form, printerPaperWidthMm: e.target.value })}
-                  className="input"
-                >
-                  <option value="80">80mm Thermal</option>
-                  <option value="58">58mm Thermal</option>
-                </select>
-              </div>
-              <div>
-                <label className="mb-1 block text-sm font-medium">Phone</label>
-                <input
-                  value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="input"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-sm font-medium">Address</label>
-                <input
-                  value={form.address}
-                  onChange={(e) => setForm({ ...form, address: e.target.value })}
-                  className="input"
-                />
-              </div>
-            </div>
-            <div className="flex justify-end gap-2">
-              <button type="button" onClick={() => setModalOpen(false)} className="btn">
-                Cancel
-              </button>
-              <button type="submit" disabled={saveMutation.isPending} className="btn btn-primary">
-                {saveMutation.isPending ? 'Saving...' : 'Save Branch'}
-              </button>
-            </div>
-          </form>
-        </div>
       )}
     </DashboardLayout>
   );
