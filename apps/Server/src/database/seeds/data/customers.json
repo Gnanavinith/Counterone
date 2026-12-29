@@ -1,0 +1,6 @@
+[
+  { "seedKey": "cust_priya", "businessSeedKey": "business_main", "name": "Priya Sharma", "phone": "9876543210", "email": "priya@example.in", "tier": "silver", "loyaltyPoints": 420 },
+  { "seedKey": "cust_david", "businessSeedKey": "business_main", "name": "David Miller", "phone": "9842211223", "email": "david@example.in", "tier": "gold", "loyaltyPoints": 1840 },
+  { "seedKey": "cust_anjali", "businessSeedKey": "business_main", "name": "Anjali Rao", "phone": "9123456789", "email": "anjali@example.in", "tier": "platinum", "loyaltyPoints": 4820 },
+  { "seedKey": "cust_kabir", "businessSeedKey": "business_main", "name": "Kabir Patel", "phone": "9812345678", "email": "kabir@example.in", "tier": "regular", "loyaltyPoints": 85 }
+]

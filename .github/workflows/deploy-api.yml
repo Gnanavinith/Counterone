@@ -1,0 +1,11 @@
+name: Deploy API
+on:
+  push:
+    branches: [main]
+    paths: ['apps/Server/**', 'packages/shared/**']
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Deploy API"

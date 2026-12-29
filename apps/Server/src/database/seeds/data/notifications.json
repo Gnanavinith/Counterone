@@ -1,0 +1,4 @@
+[
+  { "seedKey": "notif_001", "businessSeedKey": "business_main", "type": "sale", "title": "New Sale Completed", "message": "Invoice GS/2627/000001 created for Priya Sharma" },
+  { "seedKey": "notif_002", "businessSeedKey": "business_main", "type": "payment", "title": "Payment Received", "message": "UPI payment of ₹3,297.00 received" }
+]

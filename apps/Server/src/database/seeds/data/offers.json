@@ -1,0 +1,4 @@
+[
+  { "seedKey": "offer_festive", "businessSeedKey": "business_main", "name": "Festive Season Sale", "code": "FESTIVE20", "discountType": "percent", "discountValue": 20, "minPurchasePaise": 100000, "maxDiscountPaise": 50000, "isActive": true },
+  { "seedKey": "offer_flat500", "businessSeedKey": "business_main", "name": "Flat ₹500 Off", "code": "FLAT500", "discountType": "flat", "discountValue": 50000, "minPurchasePaise": 250000, "maxDiscountPaise": 50000, "isActive": true }
+]

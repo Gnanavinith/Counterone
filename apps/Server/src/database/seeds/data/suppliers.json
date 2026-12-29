@@ -1,0 +1,5 @@
+[
+  { "seedKey": "sup_apex", "businessSeedKey": "business_main", "code": "SUP-042", "name": "Apex Garments Ltd.", "phone": "9845011223", "gstin": "33AABCA1234F1Z5" },
+  { "seedKey": "sup_tiny", "businessSeedKey": "business_main", "code": "SUP-043", "name": "Tiny Threads Ltd.", "phone": "9876044556", "gstin": "27BBBCD5678G1Z2" },
+  { "seedKey": "sup_bloom", "businessSeedKey": "business_main", "code": "SUP-044", "name": "Bloom Fabrics Inc.", "phone": "9123455667", "gstin": "07DDDBF3456J1Z1" }
+]

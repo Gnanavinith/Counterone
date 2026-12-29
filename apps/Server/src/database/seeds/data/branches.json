@@ -1,0 +1,26 @@
+[
+  {
+    "seedKey": "branch_main",
+    "businessSeedKey": "business_main",
+    "name": "Main Flagship · Ukkadam",
+    "code": "MAIN",
+    "type": "retail",
+    "phone": "+91 98765 43210",
+    "email": "main@garmentsuite.in",
+    "address": "128 Oppanakara Street, Ukkadam, Coimbatore",
+    "managerName": "Meera Joshi",
+    "isMain": true
+  },
+  {
+    "seedKey": "branch_rspuram",
+    "businessSeedKey": "business_main",
+    "name": "RS Puram Branch",
+    "code": "RSP",
+    "type": "retail",
+    "phone": "+91 98765 43211",
+    "email": "rspuram@garmentsuite.in",
+    "address": "42 DB Road, RS Puram, Coimbatore",
+    "managerName": "Rohan Sharma",
+    "isMain": false
+  }
+]

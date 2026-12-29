@@ -1,0 +1,56 @@
+[
+  {
+    "seedKey": "user_owner",
+    "businessSeedKey": "business_main",
+    "branchSeedKeys": ["branch_main", "branch_rspuram"],
+    "name": "Aravind Velmurugan",
+    "email": "owner@garmentsuite.in",
+    "phone": "+91 98765 43210",
+    "role": "owner"
+  },
+  {
+    "seedKey": "user_admin",
+    "businessSeedKey": "business_main",
+    "branchSeedKeys": ["branch_main", "branch_rspuram"],
+    "name": "Priya Admin",
+    "email": "admin@garmentsuite.in",
+    "phone": "+91 98765 43211",
+    "role": "admin"
+  },
+  {
+    "seedKey": "user_manager",
+    "businessSeedKey": "business_main",
+    "branchSeedKeys": ["branch_main"],
+    "name": "Meera Joshi",
+    "email": "manager@garmentsuite.in",
+    "phone": "+91 98765 43212",
+    "role": "manager"
+  },
+  {
+    "seedKey": "user_cashier",
+    "businessSeedKey": "business_main",
+    "branchSeedKeys": ["branch_main"],
+    "name": "Rohan Sharma",
+    "email": "cashier@garmentsuite.in",
+    "phone": "+91 98765 43213",
+    "role": "cashier"
+  },
+  {
+    "seedKey": "user_inventory",
+    "businessSeedKey": "business_main",
+    "branchSeedKeys": ["branch_main", "branch_rspuram"],
+    "name": "Suresh Mishra",
+    "email": "inventory@garmentsuite.in",
+    "phone": "+91 98765 43214",
+    "role": "inventory_clerk"
+  },
+  {
+    "seedKey": "user_accountant",
+    "businessSeedKey": "business_main",
+    "branchSeedKeys": ["branch_main", "branch_rspuram"],
+    "name": "Kavitha Nair",
+    "email": "accountant@garmentsuite.in",
+    "phone": "+91 98765 43215",
+    "role": "accountant"
+  }
+]

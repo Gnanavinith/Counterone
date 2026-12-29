@@ -1,0 +1,5 @@
+{
+  "extends": "../../jsconfig.base.json",
+  "compilerOptions": { "baseUrl": ".", "jsx": "react-jsx" },
+  "include": ["app/**/*", "src/**/*"]
+}

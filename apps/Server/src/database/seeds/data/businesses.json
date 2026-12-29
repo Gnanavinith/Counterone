@@ -1,0 +1,15 @@
+[
+  {
+    "seedKey": "business_main",
+    "name": "Ukkadam Garment Retail Pvt. Ltd.",
+    "tradeName": "Garment Suite Demo Store",
+    "businessType": "Retail & Wholesale Apparel",
+    "gstin": "33AABCU1234F1Z5",
+    "pan": "AABCU1234F",
+    "phone": "+91 98765 43210",
+    "email": "demo@garmentsuite.in",
+    "address": "128 Oppanakara Street, Ukkadam, Coimbatore",
+    "state": "Tamil Nadu",
+    "pinCode": "641001"
+  }
+]

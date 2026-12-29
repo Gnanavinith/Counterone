@@ -1,0 +1,11 @@
+[
+  { "seedKey": "var_polo_nv_m", "businessSeedKey": "business_main", "productSeedKey": "prod_polo_01", "sku": "POLO-NV-M", "barcode": "8901000101", "size": "M", "color": "Navy Blue", "mrpPaise": 119900, "sellingPricePaise": 89900, "costPricePaise": 45000 },
+  { "seedKey": "var_polo_nv_l", "businessSeedKey": "business_main", "productSeedKey": "prod_polo_01", "sku": "POLO-NV-L", "barcode": "8901000102", "size": "L", "color": "Navy Blue", "mrpPaise": 119900, "sellingPricePaise": 89900, "costPricePaise": 45000 },
+  { "seedKey": "var_polo_ch_m", "businessSeedKey": "business_main", "productSeedKey": "prod_polo_01", "sku": "POLO-CH-M", "barcode": "8901000103", "size": "M", "color": "Charcoal", "mrpPaise": 119900, "sellingPricePaise": 89900, "costPricePaise": 45000 },
+  { "seedKey": "var_denim_in_32", "businessSeedKey": "business_main", "productSeedKey": "prod_denim_01", "sku": "DEN-IND-32", "barcode": "8901000201", "size": "32", "color": "Indigo", "mrpPaise": 189900, "sellingPricePaise": 149900, "costPricePaise": 72000 },
+  { "seedKey": "var_denim_in_34", "businessSeedKey": "business_main", "productSeedKey": "prod_denim_01", "sku": "DEN-IND-34", "barcode": "8901000202", "size": "34", "color": "Indigo", "mrpPaise": 189900, "sellingPricePaise": 149900, "costPricePaise": 72000 },
+  { "seedKey": "var_linen_ol_l", "businessSeedKey": "business_main", "productSeedKey": "prod_linen_01", "sku": "LIN-OLV-L", "barcode": "8901000301", "size": "L", "color": "Olive", "mrpPaise": 159900, "sellingPricePaise": 129900, "costPricePaise": 58000 },
+  { "seedKey": "var_dress_cr_m", "businessSeedKey": "business_main", "productSeedKey": "prod_dress_01", "sku": "DR-CRL-M", "barcode": "8901000401", "size": "M", "color": "Coral", "mrpPaise": 219900, "sellingPricePaise": 179900, "costPricePaise": 84000 },
+  { "seedKey": "var_kurti_mr_m", "businessSeedKey": "business_main", "productSeedKey": "prod_kurti_01", "sku": "KRT-MAR-M", "barcode": "8901000501", "size": "M", "color": "Maroon", "mrpPaise": 129900, "sellingPricePaise": 99900, "costPricePaise": 48000 },
+  { "seedKey": "var_kids_yl_s", "businessSeedKey": "business_main", "productSeedKey": "prod_kids_01", "sku": "KID-YLW-S", "barcode": "8901000601", "size": "S", "color": "Yellow", "mrpPaise": 49900, "sellingPricePaise": 39900, "costPricePaise": 18000 }
+]

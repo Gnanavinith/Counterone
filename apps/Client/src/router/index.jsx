@@ -1,0 +1,103 @@
+import React from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import ProtectedRoute from './ProtectedRoute.jsx';
+import RoleRoute from './RoleRoute.jsx';
+import { PERMISSIONS } from '../lib/rbac.js';
+import LoginPage from '../pages/auth/LoginPage.jsx';
+import DashboardPage from '../pages/DashboardPage.jsx';
+import PosPage from '../pages/PosPage.jsx';
+import InvoicesPage from '../pages/InvoicesPage.jsx';
+import InvoiceDetailPage from '../pages/InvoiceDetailPage.jsx';
+import ProductsPage from '../pages/ProductsPage.jsx';
+import ProductFormPage from '../pages/ProductFormPage.jsx';
+import ProductDetailPage from '../pages/ProductDetailPage.jsx';
+import StockPage from '../pages/inventory/StockPage.jsx';
+import TransfersPage from '../pages/inventory/TransfersPage.jsx';
+import InventoryHistoryPage from '../pages/inventory/InventoryHistoryPage.jsx';
+import PurchasesPage from '../pages/purchasing/PurchasesPage.jsx';
+import SuppliersPage from '../pages/purchasing/SuppliersPage.jsx';
+import SupplierDetailPage from '../pages/purchasing/SupplierDetailPage.jsx';
+import StaffPage from '../pages/staff/StaffPage.jsx';
+import StaffDetailPage from '../pages/staff/StaffDetailPage.jsx';
+import StaffRolesPage from '../pages/staff/StaffRolesPage.jsx';
+import CustomersPage from '../pages/CustomersPage.jsx';
+import CustomerDetailPage from '../pages/CustomerDetailPage.jsx';
+import ReturnsPage from '../pages/ReturnsPage.jsx';
+import BranchesPage from '../pages/BranchesPage.jsx';
+import ReportsPage from '../pages/ReportsPage.jsx';
+import SettingsPage from '../pages/SettingsPage.jsx';
+
+export default function AppRouter() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+
+        <Route element={<ProtectedRoute />}>
+          <Route element={<RoleRoute permission={PERMISSIONS.REPORT_READ} />}>
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/reports" element={<ReportsPage />} />
+          </Route>
+
+          <Route element={<RoleRoute permission={PERMISSIONS.INVOICE_CREATE} />}>
+            <Route path="/pos" element={<PosPage />} />
+          </Route>
+
+          <Route element={<RoleRoute permission={PERMISSIONS.INVOICE_READ} />}>
+            <Route path="/invoices" element={<InvoicesPage />} />
+            <Route path="/invoices/:id" element={<InvoiceDetailPage />} />
+          </Route>
+
+          <Route element={<RoleRoute permission={PERMISSIONS.RETURN_READ} />}>
+            <Route path="/returns" element={<ReturnsPage />} />
+          </Route>
+
+          <Route element={<RoleRoute permission={PERMISSIONS.PRODUCT_READ} />}>
+            <Route path="/products" element={<ProductsPage />} />
+            <Route path="/products/:id" element={<ProductDetailPage />} />
+          </Route>
+
+          <Route element={<RoleRoute permission={PERMISSIONS.PRODUCT_WRITE} />}>
+            <Route path="/products/new" element={<ProductFormPage />} />
+            <Route path="/products/:id/edit" element={<ProductFormPage />} />
+          </Route>
+
+          <Route element={<RoleRoute permission={PERMISSIONS.INVENTORY_READ} />}>
+            <Route path="/inventory" element={<Navigate to="/inventory/stock" replace />} />
+            <Route path="/inventory/stock" element={<StockPage />} />
+            <Route path="/inventory/transfers" element={<TransfersPage />} />
+            <Route path="/inventory/history" element={<InventoryHistoryPage />} />
+          </Route>
+
+          <Route element={<RoleRoute permission={PERMISSIONS.PURCHASE_READ} />}>
+            <Route path="/purchasing" element={<Navigate to="/purchasing/purchases" replace />} />
+            <Route path="/purchasing/purchases" element={<PurchasesPage />} />
+            <Route path="/purchasing/suppliers" element={<SuppliersPage />} />
+            <Route path="/purchasing/suppliers/:id" element={<SupplierDetailPage />} />
+          </Route>
+
+          <Route element={<RoleRoute permission={PERMISSIONS.EMPLOYEE_MANAGE} />}>
+            <Route path="/staff" element={<StaffPage />} />
+            <Route path="/staff/roles" element={<StaffRolesPage />} />
+            <Route path="/staff/:id" element={<StaffDetailPage />} />
+          </Route>
+
+          <Route element={<RoleRoute permission={PERMISSIONS.CUSTOMER_READ} />}>
+            <Route path="/customers" element={<CustomersPage />} />
+            <Route path="/customers/:id" element={<CustomerDetailPage />} />
+          </Route>
+
+          <Route element={<RoleRoute permission={PERMISSIONS.BRANCH_MANAGE} />}>
+            <Route path="/branches" element={<BranchesPage />} />
+          </Route>
+
+          <Route element={<RoleRoute permission={PERMISSIONS.SETTINGS_MANAGE} />}>
+            <Route path="/settings" element={<SettingsPage />} />
+          </Route>
+        </Route>
+
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}

@@ -1,0 +1,5 @@
+[
+  { "seedKey": "exp_001", "businessSeedKey": "business_main", "branchSeedKey": "branch_main", "category": "Rent & Utilities", "description": "Electricity Bill · Main Showroom", "amountPaise": 1240000, "paymentMethod": "bank_transfer" },
+  { "seedKey": "exp_002", "businessSeedKey": "business_main", "branchSeedKey": "branch_main", "category": "Shipping & Freight", "description": "Courier & Freight · Supplier Logistics", "amountPaise": 320000, "paymentMethod": "upi" },
+  { "seedKey": "exp_003", "businessSeedKey": "business_main", "branchSeedKey": "branch_main", "category": "Store Supplies", "description": "Custom Store Branding Packaging Bags", "amountPaise": 850000, "paymentMethod": "card" }
+]

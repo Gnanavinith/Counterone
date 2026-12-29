@@ -1,0 +1,10 @@
+[
+  { "seedKey": "cat_mens_shirts", "businessSeedKey": "business_main", "name": "Men's Casual Shirts" },
+  { "seedKey": "cat_formal_shirts", "businessSeedKey": "business_main", "name": "Formal Shirts" },
+  { "seedKey": "cat_tshirts", "businessSeedKey": "business_main", "name": "Cotton T-Shirts" },
+  { "seedKey": "cat_jeans", "businessSeedKey": "business_main", "name": "Denim Jeans" },
+  { "seedKey": "cat_trousers", "businessSeedKey": "business_main", "name": "Trousers" },
+  { "seedKey": "cat_kurtis", "businessSeedKey": "business_main", "name": "Women's Kurtis" },
+  { "seedKey": "cat_dresses", "businessSeedKey": "business_main", "name": "Women's Dresses" },
+  { "seedKey": "cat_kids", "businessSeedKey": "business_main", "name": "Kids Wear" }
+]

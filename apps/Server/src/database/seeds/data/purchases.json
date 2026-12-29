@@ -1,0 +1,33 @@
+[
+  {
+    "seedKey": "pur_001",
+    "businessSeedKey": "business_main",
+    "branchSeedKey": "branch_main",
+    "supplierSeedKey": "sup_apex",
+    "purchaseInvoiceNo": "PINV-2627-001",
+    "discountPaise": 0,
+    "paidPaise": 1000000,
+    "items": [
+      { "productSeedKey": "prod_polo_01", "variantSeedKey": "var_polo_nv_m", "qty": 50, "costPricePaise": 45000, "gstRatePercent": 5 },
+      { "productSeedKey": "prod_polo_01", "variantSeedKey": "var_polo_nv_l", "qty": 40, "costPricePaise": 45000, "gstRatePercent": 5 },
+      { "productSeedKey": "prod_polo_01", "variantSeedKey": "var_polo_ch_m", "qty": 30, "costPricePaise": 45000, "gstRatePercent": 5 },
+      { "productSeedKey": "prod_denim_01", "variantSeedKey": "var_denim_in_32", "qty": 40, "costPricePaise": 72000, "gstRatePercent": 12 },
+      { "productSeedKey": "prod_denim_01", "variantSeedKey": "var_denim_in_34", "qty": 30, "costPricePaise": 72000, "gstRatePercent": 12 }
+    ]
+  },
+  {
+    "seedKey": "pur_002",
+    "businessSeedKey": "business_main",
+    "branchSeedKey": "branch_main",
+    "supplierSeedKey": "sup_bloom",
+    "purchaseInvoiceNo": "PINV-2627-002",
+    "discountPaise": 0,
+    "paidPaise": 500000,
+    "items": [
+      { "productSeedKey": "prod_linen_01", "variantSeedKey": "var_linen_ol_l", "qty": 30, "costPricePaise": 58000, "gstRatePercent": 5 },
+      { "productSeedKey": "prod_dress_01", "variantSeedKey": "var_dress_cr_m", "qty": 20, "costPricePaise": 84000, "gstRatePercent": 12 },
+      { "productSeedKey": "prod_kurti_01", "variantSeedKey": "var_kurti_mr_m", "qty": 25, "costPricePaise": 48000, "gstRatePercent": 5 },
+      { "productSeedKey": "prod_kids_01", "variantSeedKey": "var_kids_yl_s", "qty": 40, "costPricePaise": 18000, "gstRatePercent": 5 }
+    ]
+  }
+]

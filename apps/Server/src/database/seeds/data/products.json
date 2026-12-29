@@ -1,0 +1,74 @@
+[
+  {
+    "seedKey": "prod_polo_01",
+    "businessSeedKey": "business_main",
+    "categorySeedKey": "cat_tshirts",
+    "brandSeedKey": "brand_garment_co",
+    "name": "Classic Cotton Polo Shirt",
+    "hsnCode": "610510",
+    "gstRatePercent": 5,
+    "fabric": "100% Combed Cotton",
+    "style": "Polo",
+    "season": "All Season"
+  },
+  {
+    "seedKey": "prod_denim_01",
+    "businessSeedKey": "business_main",
+    "categorySeedKey": "cat_jeans",
+    "brandSeedKey": "brand_apex_denim",
+    "name": "Slim Fit Denim Jeans",
+    "hsnCode": "620342",
+    "gstRatePercent": 12,
+    "fabric": "Stretch Denim",
+    "style": "Slim Fit",
+    "season": "All Season"
+  },
+  {
+    "seedKey": "prod_linen_01",
+    "businessSeedKey": "business_main",
+    "categorySeedKey": "cat_mens_shirts",
+    "brandSeedKey": "brand_garment_co",
+    "name": "Linen Casual Shirt",
+    "hsnCode": "620520",
+    "gstRatePercent": 5,
+    "fabric": "Pure Linen",
+    "style": "Casual",
+    "season": "Summer"
+  },
+  {
+    "seedKey": "prod_dress_01",
+    "businessSeedKey": "business_main",
+    "categorySeedKey": "cat_dresses",
+    "brandSeedKey": "brand_bloom",
+    "name": "Floral Summer Dress",
+    "hsnCode": "620442",
+    "gstRatePercent": 12,
+    "fabric": "Rayon",
+    "style": "A-Line",
+    "season": "Summer"
+  },
+  {
+    "seedKey": "prod_kurti_01",
+    "businessSeedKey": "business_main",
+    "categorySeedKey": "cat_kurtis",
+    "brandSeedKey": "brand_bloom",
+    "name": "Embroidered Cotton Kurti",
+    "hsnCode": "620630",
+    "gstRatePercent": 5,
+    "fabric": "Cotton",
+    "style": "Straight",
+    "season": "Festive"
+  },
+  {
+    "seedKey": "prod_kids_01",
+    "businessSeedKey": "business_main",
+    "categorySeedKey": "cat_kids",
+    "brandSeedKey": "brand_tiny_threads",
+    "name": "Kids Printed Cotton Tee",
+    "hsnCode": "610910",
+    "gstRatePercent": 5,
+    "fabric": "Cotton",
+    "style": "Crew Neck",
+    "season": "All Season"
+  }
+]

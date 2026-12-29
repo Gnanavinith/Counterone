@@ -1,0 +1,15 @@
+import { Router } from 'express';
+import { loginSchema, registerSchema, refreshTokenSchema } from '@garment-suite/shared';
+import { validate } from '../../middleware/validate.js';
+import { authenticate } from '../../middleware/authenticate.js';
+import * as authController from './auth.controller.js';
+
+const router = Router();
+
+router.post('/register', validate(registerSchema), authController.register);
+router.post('/login', validate(loginSchema), authController.login);
+router.post('/refresh', validate(refreshTokenSchema), authController.refresh);
+router.post('/logout', authController.logout);
+router.get('/me', authenticate, authController.me);
+
+export default router;

@@ -1,0 +1,46 @@
+[
+  {
+    "seedKey": "inv_001",
+    "clientUuid": "11111111-1111-4111-8111-111111111101",
+    "invoiceNumber": "GS/2627/000001",
+    "businessSeedKey": "business_main",
+    "branchSeedKey": "branch_main",
+    "customerSeedKey": "cust_priya",
+    "isInterState": false,
+    "isTaxInclusive": true,
+    "billDiscountPaise": 0,
+    "items": [
+      { "productSeedKey": "prod_polo_01", "variantSeedKey": "var_polo_nv_m", "name": "Classic Cotton Polo Shirt", "sku": "POLO-NV-M", "hsnCode": "610510", "qty": 2, "unitPricePaise": 89900, "discountPaise": 0, "gstRatePercent": 5 },
+      { "productSeedKey": "prod_denim_01", "variantSeedKey": "var_denim_in_32", "name": "Slim Fit Denim Jeans", "sku": "DEN-IND-32", "hsnCode": "620342", "qty": 1, "unitPricePaise": 149900, "discountPaise": 0, "gstRatePercent": 12 }
+    ]
+  },
+  {
+    "seedKey": "inv_002",
+    "clientUuid": "11111111-1111-4111-8111-111111111102",
+    "invoiceNumber": "GS/2627/000002",
+    "businessSeedKey": "business_main",
+    "branchSeedKey": "branch_main",
+    "customerSeedKey": "cust_david",
+    "isInterState": false,
+    "isTaxInclusive": true,
+    "billDiscountPaise": 10000,
+    "items": [
+      { "productSeedKey": "prod_linen_01", "variantSeedKey": "var_linen_ol_l", "name": "Linen Casual Shirt", "sku": "LIN-OLV-L", "hsnCode": "620520", "qty": 2, "unitPricePaise": 129900, "discountPaise": 0, "gstRatePercent": 5 }
+    ]
+  },
+  {
+    "seedKey": "inv_003",
+    "clientUuid": "11111111-1111-4111-8111-111111111103",
+    "invoiceNumber": "GS/2627/000003",
+    "businessSeedKey": "business_main",
+    "branchSeedKey": "branch_main",
+    "customerSeedKey": "cust_anjali",
+    "isInterState": false,
+    "isTaxInclusive": true,
+    "billDiscountPaise": 0,
+    "items": [
+      { "productSeedKey": "prod_dress_01", "variantSeedKey": "var_dress_cr_m", "name": "Floral Summer Dress", "sku": "DR-CRL-M", "hsnCode": "620442", "qty": 1, "unitPricePaise": 179900, "discountPaise": 0, "gstRatePercent": 12 },
+      { "productSeedKey": "prod_kurti_01", "variantSeedKey": "var_kurti_mr_m", "name": "Embroidered Cotton Kurti", "sku": "KRT-MAR-M", "hsnCode": "620630", "qty": 1, "unitPricePaise": 99900, "discountPaise": 0, "gstRatePercent": 5 }
+    ]
+  }
+]

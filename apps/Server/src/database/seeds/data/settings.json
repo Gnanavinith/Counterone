@@ -1,0 +1,11 @@
+[
+  {
+    "seedKey": "settings_main",
+    "businessSeedKey": "business_main",
+    "invoicePrefix": "GS",
+    "defaultGstRatePercent": 5,
+    "isTaxInclusive": true,
+    "allowNegativeStock": false,
+    "printerPaperWidthMm": 80
+  }
+]

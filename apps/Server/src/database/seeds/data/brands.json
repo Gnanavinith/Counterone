@@ -1,0 +1,6 @@
+[
+  { "seedKey": "brand_garment_co", "businessSeedKey": "business_main", "name": "Garment Co." },
+  { "seedKey": "brand_apex_denim", "businessSeedKey": "business_main", "name": "Apex Denim" },
+  { "seedKey": "brand_bloom", "businessSeedKey": "business_main", "name": "Bloom Boutique" },
+  { "seedKey": "brand_tiny_threads", "businessSeedKey": "business_main", "name": "Tiny Threads" }
+]

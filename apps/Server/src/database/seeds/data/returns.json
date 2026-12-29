@@ -1,0 +1,16 @@
+[
+  {
+    "seedKey": "ret_001",
+    "businessSeedKey": "business_main",
+    "branchSeedKey": "branch_main",
+    "invoiceSeedKey": "inv_001",
+    "customerSeedKey": "cust_priya",
+    "type": "exchange",
+    "reason": "Size too small",
+    "refundAmountPaise": 89900,
+    "refundMethod": "even_exchange",
+    "items": [
+      { "variantSeedKey": "var_polo_nv_m", "qty": 1, "unitPricePaise": 89900 }
+    ]
+  }
+]

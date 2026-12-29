@@ -1,0 +1,20 @@
+[
+  {
+    "seedKey": "pay_001",
+    "clientUuid": "22222222-2222-4222-8222-222222222201",
+    "businessSeedKey": "business_main",
+    "invoiceSeedKey": "inv_001",
+    "method": "upi",
+    "amountPaise": 329700,
+    "reference": "UPI-88990011"
+  },
+  {
+    "seedKey": "pay_002",
+    "clientUuid": "22222222-2222-4222-8222-222222222202",
+    "businessSeedKey": "business_main",
+    "invoiceSeedKey": "inv_002",
+    "method": "cash",
+    "amountPaise": 150000,
+    "reference": "CASH-PARTIAL-01"
+  }
+]
