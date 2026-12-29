@@ -2,11 +2,11 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, FileText, ShieldCheck } from 'lucide-react';
-import DashboardLayout from '../../layouts/DashboardLayout.jsx';
-import { apiClient } from '../../lib/axios.js';
-import { formatDateTime, formatINR } from '../../lib/format.js';
-import { ROLE_LABELS } from '../../lib/rbac.js';
-import { EmptyState, ErrorState, SkeletonCards, SkeletonTable } from '../../components/ui/StateViews.jsx';
+import DashboardLayout from '@/shared/layouts/DashboardLayout.jsx';
+import { apiClient } from '@/shared/services/axios.js';
+import { formatDateTime, formatINR } from '@/shared/utils/format.js';
+import { ROLE_LABELS } from '@/shared/constants/rbac.js';
+import { EmptyState, ErrorState, SkeletonCards, SkeletonTable } from '@/shared/components/StateViews.jsx';
 
 export default function StaffDetailPage() {
   const { id } = useParams();

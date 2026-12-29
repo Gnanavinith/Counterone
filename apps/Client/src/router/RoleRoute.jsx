@@ -1,7 +1,7 @@
 import React from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
-import { useAuthStore } from '../stores/authStore.js';
-import { getDefaultRouteForRole, hasPermission } from '../lib/rbac.js';
+import { useAuthStore } from '@/shared/stores/authStore.js';
+import { getDefaultRouteForRole, hasPermission } from '@/shared/constants/rbac.js';
 
 export default function RoleRoute({ permission }) {
   const user = useAuthStore((s) => s.user);

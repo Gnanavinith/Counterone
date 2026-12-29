@@ -13,16 +13,16 @@ import {
   UserPlus,
   X,
 } from 'lucide-react';
-import DashboardLayout from '../layouts/DashboardLayout.jsx';
+import DashboardLayout from '@/shared/layouts/DashboardLayout.jsx';
 import ReceiptModal from '../features/pos/ReceiptModal.jsx';
-import { apiClient } from '../lib/axios.js';
+import { apiClient } from '@/shared/services/axios.js';
 import { calculateBillPreview } from '../lib/billingMath.js';
-import { formatINR, fromPaise, toPaise } from '../lib/format.js';
-import { PERMISSIONS, hasPermission } from '../lib/rbac.js';
-import { queryClient } from '../lib/queryClient.js';
-import { useAuthStore } from '../stores/authStore.js';
-import { useBranchStore } from '../stores/branchStore.js';
-import { ErrorState, SkeletonTable } from '../components/ui/StateViews.jsx';
+import { formatINR, fromPaise, toPaise } from '@/shared/utils/format.js';
+import { PERMISSIONS, hasPermission } from '@/shared/constants/rbac.js';
+import { queryClient } from '@/shared/services/queryClient.js';
+import { useAuthStore } from '@/shared/stores/authStore.js';
+import { useBranchStore } from '@/shared/stores/branchStore.js';
+import { ErrorState, SkeletonTable } from '@/shared/components/StateViews.jsx';
 
 export default function PosPage() {
   const searchInputRef = useRef(null);

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Menu, Store } from 'lucide-react';
-import { useAuthStore } from '../stores/authStore.js';
-import { useBranchStore } from '../stores/branchStore.js';
+import { useAuthStore } from '@/shared/stores/authStore.js';
+import { useBranchStore } from '@/shared/stores/branchStore.js';
 
 export default function Topbar({ title = 'CounterOne', actions, onOpenMobileMenu }) {
   const branches = useAuthStore((s) => s.branches);

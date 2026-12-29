@@ -2,13 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { AlertTriangle, FileText, Package, ReceiptIndianRupee, Wallet } from 'lucide-react';
-import DashboardLayout from '../layouts/DashboardLayout.jsx';
-import { apiClient } from '../lib/axios.js';
-import { formatINR, formatTime } from '../lib/format.js';
-import { useBranchStore } from '../stores/branchStore.js';
-import { useAuthStore } from '../stores/authStore.js';
-import { PERMISSIONS, hasPermission } from '../lib/rbac.js';
-import { EmptyState, ErrorState, SkeletonCards, SkeletonTable } from '../components/ui/StateViews.jsx';
+import DashboardLayout from '@/shared/layouts/DashboardLayout.jsx';
+import { apiClient } from '@/shared/services/axios.js';
+import { formatINR, formatTime } from '@/shared/utils/format.js';
+import { useBranchStore } from '@/shared/stores/branchStore.js';
+import { useAuthStore } from '@/shared/stores/authStore.js';
+import { PERMISSIONS, hasPermission } from '@/shared/constants/rbac.js';
+import { EmptyState, ErrorState, SkeletonCards, SkeletonTable } from '@/shared/components/StateViews.jsx';
 
 export default function DashboardPage() {
   const user = useAuthStore((s) => s.user);

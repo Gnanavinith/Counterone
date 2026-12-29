@@ -1,4 +1,4 @@
-import { apiClient } from '../../lib/axios.js';
+import { apiClient } from '@/shared/services/axios.js';
 
 export const authApi = {
   login: (payload) => apiClient.post('/auth/login', payload),

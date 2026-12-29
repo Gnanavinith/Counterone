@@ -1,11 +1,11 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { History } from 'lucide-react';
-import DashboardLayout from '../../layouts/DashboardLayout.jsx';
-import { apiClient } from '../../lib/axios.js';
-import { formatDateTime } from '../../lib/format.js';
-import { useBranchStore } from '../../stores/branchStore.js';
-import { EmptyState, ErrorState, SkeletonTable } from '../../components/ui/StateViews.jsx';
+import DashboardLayout from '@/shared/layouts/DashboardLayout.jsx';
+import { apiClient } from '@/shared/services/axios.js';
+import { formatDateTime } from '@/shared/utils/format.js';
+import { useBranchStore } from '@/shared/stores/branchStore.js';
+import { EmptyState, ErrorState, SkeletonTable } from '@/shared/components/StateViews.jsx';
 
 export default function InventoryHistoryPage() {
   const selectedBranchId = useBranchStore((s) => s.selectedBranchId);

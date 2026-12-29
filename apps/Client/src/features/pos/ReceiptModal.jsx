@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { MessageCircle, Printer, X } from 'lucide-react';
-import { formatDateTime, formatINR } from '../../lib/format.js';
+import { formatDateTime, formatINR } from '@/shared/utils/format.js';
 
 export default function ReceiptModal({
   open,

@@ -2,7 +2,7 @@ import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import ProtectedRoute from './ProtectedRoute.jsx';
 import RoleRoute from './RoleRoute.jsx';
-import { PERMISSIONS } from '../lib/rbac.js';
+import { PERMISSIONS } from '@/shared/constants/rbac.js';
 import LoginPage from '../pages/auth/LoginPage.jsx';
 import DashboardPage from '../pages/DashboardPage.jsx';
 import PosPage from '../pages/PosPage.jsx';

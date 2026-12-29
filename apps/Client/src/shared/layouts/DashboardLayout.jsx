@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import Sidebar from './Sidebar.jsx';
-import Topbar from './Topbar.jsx';
+import Sidebar from '@/shared/layouts/Sidebar.jsx';
+import Topbar from '@/shared/layouts/Topbar.jsx';
 
 export default function DashboardLayout({ children, title, actions }) {
   const [mobileOpen, setMobileOpen] = useState(false);

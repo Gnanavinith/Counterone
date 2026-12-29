@@ -2,13 +2,13 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Edit3 } from 'lucide-react';
-import DashboardLayout from '../layouts/DashboardLayout.jsx';
-import { apiClient } from '../lib/axios.js';
-import { formatINR } from '../lib/format.js';
-import { useBranchStore } from '../stores/branchStore.js';
-import { useAuthStore } from '../stores/authStore.js';
-import { PERMISSIONS, hasPermission } from '../lib/rbac.js';
-import { ErrorState, SkeletonCards, SkeletonTable } from '../components/ui/StateViews.jsx';
+import DashboardLayout from '@/shared/layouts/DashboardLayout.jsx';
+import { apiClient } from '@/shared/services/axios.js';
+import { formatINR } from '@/shared/utils/format.js';
+import { useBranchStore } from '@/shared/stores/branchStore.js';
+import { useAuthStore } from '@/shared/stores/authStore.js';
+import { PERMISSIONS, hasPermission } from '@/shared/constants/rbac.js';
+import { ErrorState, SkeletonCards, SkeletonTable } from '@/shared/components/StateViews.jsx';
 
 export default function ProductDetailPage() {
   const { id } = useParams();

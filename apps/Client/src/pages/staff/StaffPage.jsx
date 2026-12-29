@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { KeyRound, Plus, Search, UserCog, X } from 'lucide-react';
-import DashboardLayout from '../../layouts/DashboardLayout.jsx';
-import { apiClient } from '../../lib/axios.js';
-import { ROLE_LABELS, ROLES } from '../../lib/rbac.js';
-import { queryClient } from '../../lib/queryClient.js';
-import { useAuthStore } from '../../stores/authStore.js';
-import { EmptyState, ErrorState, SkeletonTable } from '../../components/ui/StateViews.jsx';
+import DashboardLayout from '@/shared/layouts/DashboardLayout.jsx';
+import { apiClient } from '@/shared/services/axios.js';
+import { ROLE_LABELS, ROLES } from '@/shared/constants/rbac.js';
+import { queryClient } from '@/shared/services/queryClient.js';
+import { useAuthStore } from '@/shared/stores/authStore.js';
+import { EmptyState, ErrorState, SkeletonTable } from '@/shared/components/StateViews.jsx';
 
 const EMPTY_FORM = {
   name: '',

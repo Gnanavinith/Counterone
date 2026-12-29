@@ -2,14 +2,14 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Plus, Truck, X } from 'lucide-react';
-import DashboardLayout from '../../layouts/DashboardLayout.jsx';
-import { apiClient } from '../../lib/axios.js';
-import { formatDateTime, formatINR, toPaise } from '../../lib/format.js';
-import { PERMISSIONS, hasPermission } from '../../lib/rbac.js';
-import { queryClient } from '../../lib/queryClient.js';
-import { useAuthStore } from '../../stores/authStore.js';
-import { useBranchStore } from '../../stores/branchStore.js';
-import { EmptyState, ErrorState, SkeletonTable } from '../../components/ui/StateViews.jsx';
+import DashboardLayout from '@/shared/layouts/DashboardLayout.jsx';
+import { apiClient } from '@/shared/services/axios.js';
+import { formatDateTime, formatINR, toPaise } from '@/shared/utils/format.js';
+import { PERMISSIONS, hasPermission } from '@/shared/constants/rbac.js';
+import { queryClient } from '@/shared/services/queryClient.js';
+import { useAuthStore } from '@/shared/stores/authStore.js';
+import { useBranchStore } from '@/shared/stores/branchStore.js';
+import { EmptyState, ErrorState, SkeletonTable } from '@/shared/components/StateViews.jsx';
 
 export default function PurchasesPage() {
   const user = useAuthStore((s) => s.user);

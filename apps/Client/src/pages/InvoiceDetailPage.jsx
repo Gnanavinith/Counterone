@@ -2,14 +2,14 @@ import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Ban, MessageCircle, Printer } from 'lucide-react';
-import DashboardLayout from '../layouts/DashboardLayout.jsx';
+import DashboardLayout from '@/shared/layouts/DashboardLayout.jsx';
 import ReceiptModal from '../features/pos/ReceiptModal.jsx';
-import { apiClient } from '../lib/axios.js';
-import { formatDateTime, formatINR } from '../lib/format.js';
-import { PERMISSIONS, hasPermission } from '../lib/rbac.js';
-import { queryClient } from '../lib/queryClient.js';
-import { useAuthStore } from '../stores/authStore.js';
-import { ErrorState, SkeletonCards, SkeletonTable } from '../components/ui/StateViews.jsx';
+import { apiClient } from '@/shared/services/axios.js';
+import { formatDateTime, formatINR } from '@/shared/utils/format.js';
+import { PERMISSIONS, hasPermission } from '@/shared/constants/rbac.js';
+import { queryClient } from '@/shared/services/queryClient.js';
+import { useAuthStore } from '@/shared/stores/authStore.js';
+import { ErrorState, SkeletonCards, SkeletonTable } from '@/shared/components/StateViews.jsx';
 
 export default function InvoiceDetailPage() {
   const { id } = useParams();

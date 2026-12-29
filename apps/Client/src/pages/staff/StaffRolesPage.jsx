@@ -1,7 +1,7 @@
 import React from 'react';
 import { Check, Minus } from 'lucide-react';
-import DashboardLayout from '../../layouts/DashboardLayout.jsx';
-import { PERMISSIONS, ROLE_LABELS, ROLES, hasPermission } from '../../lib/rbac.js';
+import DashboardLayout from '@/shared/layouts/DashboardLayout.jsx';
+import { PERMISSIONS, ROLE_LABELS, ROLES, hasPermission } from '@/shared/constants/rbac.js';
 
 const ORDERED_ROLES = [
   ROLES.OWNER,

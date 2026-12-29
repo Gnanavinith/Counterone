@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { ArrowLeft, FileText, Wallet, X } from 'lucide-react';
-import DashboardLayout from '../layouts/DashboardLayout.jsx';
-import { apiClient } from '../lib/axios.js';
-import { formatDateTime, formatINR, fromPaise, toPaise } from '../lib/format.js';
-import { PERMISSIONS, hasPermission } from '../lib/rbac.js';
-import { queryClient } from '../lib/queryClient.js';
-import { useAuthStore } from '../stores/authStore.js';
-import { EmptyState, ErrorState, SkeletonCards, SkeletonTable } from '../components/ui/StateViews.jsx';
+import DashboardLayout from '@/shared/layouts/DashboardLayout.jsx';
+import { apiClient } from '@/shared/services/axios.js';
+import { formatDateTime, formatINR, fromPaise, toPaise } from '@/shared/utils/format.js';
+import { PERMISSIONS, hasPermission } from '@/shared/constants/rbac.js';
+import { queryClient } from '@/shared/services/queryClient.js';
+import { useAuthStore } from '@/shared/stores/authStore.js';
+import { EmptyState, ErrorState, SkeletonCards, SkeletonTable } from '@/shared/components/StateViews.jsx';
 
 export default function CustomerDetailPage() {
   const { id } = useParams();

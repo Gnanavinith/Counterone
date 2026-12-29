@@ -1,5 +1,5 @@
 import React from 'react';
-import BrandLogo from '../components/ui/BrandLogo.jsx';
+import BrandLogo from '@/shared/components/BrandLogo.jsx';
 
 export default function AuthLayout({ children }) {
   return (

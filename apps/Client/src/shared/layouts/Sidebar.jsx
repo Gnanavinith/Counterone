@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDown, ChevronRight, LogOut, X } from 'lucide-react';
-import { NAV_STRUCTURE, ROLE_LABELS, hasPermission } from '../lib/rbac.js';
-import { useAuthStore } from '../stores/authStore.js';
-import { authApi } from '../features/auth/api.js';
-import { queryClient } from '../lib/queryClient.js';
-import BrandLogo from '../components/ui/BrandLogo.jsx';
+import { NAV_STRUCTURE, ROLE_LABELS, hasPermission } from '@/shared/constants/rbac.js';
+import { useAuthStore } from '@/shared/stores/authStore.js';
+import { authApi } from '@/features/auth/api.js';
+import { queryClient } from '@/shared/services/queryClient.js';
+import BrandLogo from '@/shared/components/BrandLogo.jsx';
 
 function isChildActive(pathname, child) {
   if (child.end) {

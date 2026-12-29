@@ -2,9 +2,9 @@ import React, { useEffect } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { authApi } from '../features/auth/api.js';
-import { useAuthStore } from '../stores/authStore.js';
-import { useBranchStore } from '../stores/branchStore.js';
-import { SkeletonShell } from '../components/ui/StateViews.jsx';
+import { useAuthStore } from '@/shared/stores/authStore.js';
+import { useBranchStore } from '@/shared/stores/branchStore.js';
+import { SkeletonShell } from '@/shared/components/StateViews.jsx';
 
 export default function ProtectedRoute() {
   const location = useLocation();

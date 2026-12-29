@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AlertCircle } from 'lucide-react';
-import AuthLayout from '../../layouts/AuthLayout.jsx';
+import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
 import LoginForm from '../../features/auth/LoginForm.jsx';
 import { authApi } from '../../features/auth/api.js';
-import { useAuthStore } from '../../stores/authStore.js';
-import { useBranchStore } from '../../stores/branchStore.js';
-import { getDefaultRouteForRole } from '../../lib/rbac.js';
+import { useAuthStore } from '@/shared/stores/authStore.js';
+import { useBranchStore } from '@/shared/stores/branchStore.js';
+import { getDefaultRouteForRole } from '@/shared/constants/rbac.js';
 
 export default function LoginPage() {
   const navigate = useNavigate();
