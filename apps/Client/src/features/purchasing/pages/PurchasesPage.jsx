@@ -17,6 +17,7 @@ export default function PurchasesPage() {
   const selectedBranchId = useBranchStore((s) => s.selectedBranchId);
   const activeBranchId = selectedBranchId || branches[0]?.id || '';
   const canWrite = hasPermission(user?.role, PERMISSIONS.PURCHASE_WRITE);
+  const canPay = hasPermission(user?.role, PERMISSIONS.SUPPLIER_PAYMENT);
 
   const [purchaseOpen, setPurchaseOpen] = useState(false);
   const [supplierId, setSupplierId] = useState('');
@@ -166,7 +167,7 @@ export default function PurchasesPage() {
                 branchId: activeBranchId,
                 supplierId,
                 purchaseInvoiceNo: purchaseInvoiceNo.trim(),
-                paidPaise: toPaise(purchasePaidRupees),
+                paidPaise: canPay ? toPaise(purchasePaidRupees) : 0,
                 items: [
                   {
                     productId: chosenVariant.productId,
@@ -218,7 +219,7 @@ export default function PurchasesPage() {
               )}
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div>
+              <div className={canPay ? '' : 'col-span-2'}>
                 <label className="mb-1 block text-sm font-medium">Supplier Invoice # *</label>
                 <input
                   required
@@ -228,17 +229,19 @@ export default function PurchasesPage() {
                   className="input"
                 />
               </div>
-              <div>
-                <label className="mb-1 block text-sm font-medium">Amount Paid (₹)</label>
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  value={purchasePaidRupees}
-                  onChange={(e) => setPurchasePaidRupees(e.target.value)}
-                  className="input amount"
-                />
-              </div>
+              {canPay && (
+                <div>
+                  <label className="mb-1 block text-sm font-medium">Amount Paid (₹)</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={purchasePaidRupees}
+                    onChange={(e) => setPurchasePaidRupees(e.target.value)}
+                    className="input amount"
+                  />
+                </div>
+              )}
             </div>
             <div>
               <label className="mb-1 block text-sm font-medium">Product Variant *</label>

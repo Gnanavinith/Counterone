@@ -13,7 +13,8 @@ export const create = asyncHandler(async (req, res) => {
   const purchase = await purchaseService.createPurchase(
     req.tenant.businessId,
     req.user.id,
-    req.body
+    req.body,
+    req.user.role
   );
   return sendSuccess(res, { statusCode: 201, message: 'Purchase recorded', data: { purchase } });
 });

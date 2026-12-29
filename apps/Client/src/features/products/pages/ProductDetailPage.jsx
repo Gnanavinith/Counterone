@@ -7,7 +7,7 @@ import { apiClient } from '@/shared/services/axios.js';
 import { formatINR } from '@/shared/utils/format.js';
 import { useBranchStore } from '@/shared/stores/branchStore.js';
 import { useAuthStore } from '@/shared/stores/authStore.js';
-import { PERMISSIONS, hasPermission } from '@/shared/constants/rbac.js';
+import { PERMISSIONS, ROLES, hasPermission } from '@/shared/constants/rbac.js';
 import { ErrorState, SkeletonCards, SkeletonTable } from '@/shared/components/StateViews.jsx';
 
 export default function ProductDetailPage() {
@@ -15,6 +15,7 @@ export default function ProductDetailPage() {
   const user = useAuthStore((s) => s.user);
   const branchId = useBranchStore((s) => s.selectedBranchId);
   const canWrite = hasPermission(user?.role, PERMISSIONS.PRODUCT_WRITE);
+  const hideCost = user?.role === ROLES.CASHIER;
 
   const detailQuery = useQuery({
     queryKey: ['products', id, branchId],
@@ -91,7 +92,7 @@ export default function ProductDetailPage() {
                   <th>Colour</th>
                   <th className="amount">MRP</th>
                   <th className="amount">Selling</th>
-                  <th className="amount">Cost</th>
+                  {!hideCost && <th className="amount">Cost</th>}
                   <th className="amount">Stock</th>
                 </tr>
               </thead>
@@ -104,7 +105,7 @@ export default function ProductDetailPage() {
                     <td>{v.color}</td>
                     <td className="amount">{formatINR(v.mrpPaise)}</td>
                     <td className="amount">{formatINR(v.sellingPricePaise)}</td>
-                    <td className="amount">{formatINR(v.costPricePaise || 0)}</td>
+                    {!hideCost && <td className="amount">{formatINR(v.costPricePaise || 0)}</td>}
                     <td className={`amount ${(v.stockQty || 0) <= 5 ? 'text-[var(--danger)]' : ''}`}>
                       {v.stockQty || 0}
                     </td>

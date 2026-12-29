@@ -1,3 +1,4 @@
+import { PERMISSIONS, ROLE_PERMISSIONS } from '@garment-suite/shared';
 import { Purchase } from './purchase.model.js';
 import { PurchaseItem } from './purchaseItem.model.js';
 import { PurchaseReturn } from './purchaseReturn.model.js';
@@ -19,7 +20,15 @@ export async function listPurchases(businessId, { branchFilter } = {}) {
   return purchases.map((p) => p.toJSON());
 }
 
-export async function createPurchase(businessId, userId, payload) {
+export async function createPurchase(businessId, userId, payload, actorRole) {
+  const paidPaise = payload.paidPaise ?? 0;
+  if (paidPaise > 0) {
+    const allowed = (ROLE_PERMISSIONS[actorRole] || []).includes(PERMISSIONS.SUPPLIER_PAYMENT);
+    if (!allowed) {
+      throw new ApiError(403, 'Insufficient permissions to record supplier payments');
+    }
+  }
+
   return withTransaction(async (session) => {
     let subtotalPaise = 0;
     let gstPaise = 0;

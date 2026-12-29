@@ -51,7 +51,7 @@ router.patch(
 );
 router.post(
   '/:id/payments',
-  authorize(PERMISSIONS.PURCHASE_WRITE),
+  authorize(PERMISSIONS.SUPPLIER_PAYMENT),
   validate(paySchema),
   supplierController.pay
 );

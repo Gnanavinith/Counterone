@@ -3,7 +3,10 @@ import { sendSuccess } from '../../utils/apiResponse.js';
 import * as inventoryService from './inventory.service.js';
 
 export const list = asyncHandler(async (req, res) => {
-  const items = await inventoryService.listInventory(req.tenant.businessId, req.query);
+  const items = await inventoryService.listInventory(req.tenant.businessId, {
+    ...req.query,
+    role: req.user?.role,
+  });
   return sendSuccess(res, {
     statusCode: 200,
     message: 'Inventory fetched',

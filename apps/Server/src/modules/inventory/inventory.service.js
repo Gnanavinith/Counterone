@@ -4,11 +4,15 @@ import { withTransaction } from '../../utils/withTransaction.js';
 import { logAudit } from '../audit/audit.service.js';
 import { ApiError } from '../../utils/ApiError.js';
 
-export async function listInventory(businessId, { branchId } = {}) {
+export async function listInventory(businessId, { branchId, role } = {}) {
   const filter = { businessId };
   if (branchId) filter.branchId = branchId;
+  const variantFields =
+    role === 'cashier'
+      ? 'sku size color mrpPaise sellingPricePaise'
+      : 'sku size color mrpPaise sellingPricePaise costPricePaise';
   const rows = await Inventory.find(filter)
-    .populate('variantId', 'sku size color mrpPaise sellingPricePaise costPricePaise')
+    .populate('variantId', variantFields)
     .populate('productId', 'name hsnCode');
   return rows.map((r) => r.toJSON());
 }

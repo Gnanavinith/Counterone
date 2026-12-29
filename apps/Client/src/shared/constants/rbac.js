@@ -31,6 +31,7 @@ export const PERMISSIONS = Object.freeze({
   TRANSFER_MANAGE: 'transfer:manage',
   PURCHASE_READ: 'purchase:read',
   PURCHASE_WRITE: 'purchase:write',
+  SUPPLIER_PAYMENT: 'supplier:payment',
   CUSTOMER_READ: 'customer:read',
   CUSTOMER_WRITE: 'customer:write',
   INVOICE_READ: 'invoice:read',
@@ -106,6 +107,7 @@ export const ROLE_PERMISSIONS = Object.freeze({
     PERMISSIONS.PRODUCT_READ,
     PERMISSIONS.INVENTORY_READ,
     PERMISSIONS.PURCHASE_READ,
+    PERMISSIONS.SUPPLIER_PAYMENT,
     PERMISSIONS.CUSTOMER_READ,
     PERMISSIONS.INVOICE_READ,
     PERMISSIONS.RETURN_READ,
@@ -264,6 +266,7 @@ export function getNavForRole(role) {
 }
 
 export function getDefaultRouteForRole(role) {
+  if (role === ROLES.OWNER || role === ROLES.ADMIN) return '/dashboard';
   if (role === ROLES.CASHIER) return '/pos';
   if (role === ROLES.INVENTORY_CLERK) return '/products';
   if (hasPermission(role, PERMISSIONS.INVOICE_CREATE)) return '/pos';

@@ -8,6 +8,7 @@ import { User } from '../src/modules/auth/user.model.js';
 import { resolveGstRatePercent } from '../src/modules/settings/settings.service.js';
 import { getFinancialYearCode } from '../src/modules/billing/invoiceNumber.service.js';
 import { assertSeedEnvironmentAllowed } from '../src/database/seeds/seed.config.js';
+import { sendSuccess } from '../src/utils/apiResponse.js';
 
 describe('GarmentSuite Billing, Multi-Branch RBAC, GST Rules & FY Numbering', () => {
   it('resolves GST rates by HSN and price slab from Settings without hardcoding', () => {
@@ -253,5 +254,81 @@ describe('GarmentSuite Billing, Multi-Branch RBAC, GST Rules & FY Numbering', ()
         SEED_DEMO_PASSWORD: 'ValidDemoPassword123',
       })
     );
+  });
+
+  it('strips cost & profit from Cashier API responses and enforces Inventory vs Accountant supplier payment split', async () => {
+    let capturedBody;
+    const mockRes = {
+      req: { user: { role: ROLES.CASHIER } },
+      status(code) {
+        this.code = code;
+        return this;
+      },
+      json(payload) {
+        capturedBody = payload;
+        return payload;
+      },
+    };
+    sendSuccess(mockRes, {
+      data: {
+        variant: { sku: 'POLO-M', sellingPricePaise: 79900, costPricePaise: 42000 },
+        summary: { salesPaise: 100000, profitPaise: 30000, grossProfitPaise: 30000 },
+      },
+    });
+    assert.equal(capturedBody.data.variant.sellingPricePaise, 79900);
+    assert.equal(capturedBody.data.variant.costPricePaise, undefined);
+    assert.equal(capturedBody.data.summary.profitPaise, undefined);
+    assert.equal(capturedBody.data.summary.grossProfitPaise, undefined);
+
+    const app = createApp();
+    const invToken = signAccessToken({
+      _id: 'u-inv',
+      businessId: 'biz-1',
+      branchIds: ['br-1'],
+      role: ROLES.INVENTORY_CLERK,
+    });
+    const accToken = signAccessToken({
+      _id: 'u-acc',
+      businessId: 'biz-1',
+      branchIds: ['br-1'],
+      role: ROLES.ACCOUNTANT,
+    });
+
+    const [invPay, invPurchasePaid, accPurchaseEdit, accSupplierEdit] = await Promise.all([
+      request(app)
+        .post('/api/v1/suppliers/507f1f77bcf86cd799439011/payments')
+        .set('Authorization', `Bearer ${invToken}`)
+        .send({ amountPaise: 10000 }),
+      request(app)
+        .post('/api/v1/purchases')
+        .set('Authorization', `Bearer ${invToken}`)
+        .send({
+          branchId: 'br-1',
+          supplierId: '507f1f77bcf86cd799439011',
+          purchaseInvoiceNo: 'INV-1',
+          paidPaise: 5000,
+          items: [
+            {
+              productId: '507f1f77bcf86cd799439012',
+              variantId: '507f1f77bcf86cd799439013',
+              qty: 1,
+              costPricePaise: 5000,
+            },
+          ],
+        }),
+      request(app)
+        .post('/api/v1/purchases')
+        .set('Authorization', `Bearer ${accToken}`)
+        .send({}),
+      request(app)
+        .post('/api/v1/suppliers')
+        .set('Authorization', `Bearer ${accToken}`)
+        .send({ name: 'Sup', phone: '9876543210' }),
+    ]);
+
+    assert.equal(invPay.status, 403);
+    assert.equal(invPurchasePaid.status, 403);
+    assert.equal(accPurchaseEdit.status, 403);
+    assert.equal(accSupplierEdit.status, 403);
   });
 });

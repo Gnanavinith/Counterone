@@ -13,7 +13,7 @@ import { EmptyState, ErrorState, SkeletonCards, SkeletonTable } from '@/shared/c
 export default function SupplierDetailPage() {
   const { id } = useParams();
   const user = useAuthStore((s) => s.user);
-  const canWrite = hasPermission(user?.role, PERMISSIONS.PURCHASE_WRITE);
+  const canPay = hasPermission(user?.role, PERMISSIONS.SUPPLIER_PAYMENT);
 
   const [tab, setTab] = useState('purchases');
   const [payOpen, setPayOpen] = useState(false);
@@ -50,7 +50,7 @@ export default function SupplierDetailPage() {
     <DashboardLayout
       title={supplier?.name || 'Supplier'}
       actions={
-        canWrite && supplier ? (
+        canPay && supplier ? (
           <button
             type="button"
             onClick={() => {
@@ -214,7 +214,7 @@ export default function SupplierDetailPage() {
                   icon={Wallet}
                   title="No supplier payments recorded"
                   action={
-                    canWrite ? (
+                    canPay ? (
                       <button
                         type="button"
                         onClick={() => {

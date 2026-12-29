@@ -24,6 +24,7 @@ const CAPABILITY_ROWS = [
   { label: 'Add & Edit Products', permission: PERMISSIONS.PRODUCT_WRITE },
   { label: 'Adjust Stock & Transfers', permission: PERMISSIONS.INVENTORY_ADJUST },
   { label: 'Purchases & Suppliers', permission: PERMISSIONS.PURCHASE_WRITE },
+  { label: 'Supplier Payments', permission: PERMISSIONS.SUPPLIER_PAYMENT },
   { label: 'Manage Buyers & Dues', permission: PERMISSIONS.CUSTOMER_WRITE },
   { label: 'Sales, GST & Stock Reports', permission: PERMISSIONS.REPORT_READ },
   { label: 'Profit & Loss Report', permission: PERMISSIONS.PROFIT_REPORT_READ },
