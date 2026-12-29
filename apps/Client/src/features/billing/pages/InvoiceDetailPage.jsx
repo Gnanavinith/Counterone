@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Ban, MessageCircle, Printer } from 'lucide-react';
 import DashboardLayout from '@/shared/layouts/DashboardLayout.jsx';
-import ReceiptModal from '../features/pos/ReceiptModal.jsx';
+import ReceiptModal from '@/features/billing/components/ReceiptModal.jsx';
 import { apiClient } from '@/shared/services/axios.js';
 import { formatDateTime, formatINR } from '@/shared/utils/format.js';
 import { PERMISSIONS, hasPermission } from '@/shared/constants/rbac.js';

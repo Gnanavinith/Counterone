@@ -14,9 +14,9 @@ import {
   X,
 } from 'lucide-react';
 import DashboardLayout from '@/shared/layouts/DashboardLayout.jsx';
-import ReceiptModal from '../features/pos/ReceiptModal.jsx';
+import ReceiptModal from '@/features/billing/components/ReceiptModal.jsx';
 import { apiClient } from '@/shared/services/axios.js';
-import { calculateBillPreview } from '../lib/billingMath.js';
+import { calculateBillPreview } from '@/features/billing/utils/billingMath.js';
 import { formatINR, fromPaise, toPaise } from '@/shared/utils/format.js';
 import { PERMISSIONS, hasPermission } from '@/shared/constants/rbac.js';
 import { queryClient } from '@/shared/services/queryClient.js';

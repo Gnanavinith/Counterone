@@ -1,5 +1,5 @@
 import React from 'react';
-import InvoicesPage from './InvoicesPage.jsx';
+import InvoicesPage from '@/features/billing/pages/InvoicesPage.jsx';
 
 export default function ReturnsPage() {
   return <InvoicesPage />;
