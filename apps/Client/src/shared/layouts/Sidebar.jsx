@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDown, ChevronRight, LogOut, X } from 'lucide-react';
-import { NAV_STRUCTURE, ROLE_LABELS, hasPermission } from '@/shared/constants/rbac.js';
+import { ROLE_LABELS } from '@/shared/constants/rbac.js';
+import { useRoleNav } from '@/shared/hooks/useRoleNav.jsx';
 import { useAuthStore } from '@/shared/stores/authStore.js';
 import { authApi } from '@/features/auth/services/authApi.js';
 import { queryClient } from '@/shared/services/queryClient.js';
@@ -22,17 +23,7 @@ function SidebarContent({ onNavigate }) {
   const refreshToken = useAuthStore((s) => s.refreshToken);
   const clearSession = useAuthStore((s) => s.clearSession);
 
-  const visibleStructure = NAV_STRUCTURE.reduce((acc, entry) => {
-    if (entry.type === 'link') {
-      if (hasPermission(user?.role, entry.permission)) acc.push(entry);
-    } else if (entry.type === 'group') {
-      const allowedChildren = entry.children.filter((c) => hasPermission(user?.role, c.permission));
-      if (allowedChildren.length > 0) {
-        acc.push({ ...entry, children: allowedChildren });
-      }
-    }
-    return acc;
-  }, []);
+  const visibleStructure = useRoleNav();
 
   const [openGroups, setOpenGroups] = useState(() => {
     const init = {};
@@ -48,7 +39,7 @@ function SidebarContent({ onNavigate }) {
   useEffect(() => {
     setOpenGroups((prev) => {
       const next = { ...prev };
-      for (const entry of NAV_STRUCTURE) {
+      for (const entry of visibleStructure) {
         if (entry.type === 'group') {
           if (entry.children.some((c) => isChildActive(location.pathname, c))) {
             next[entry.key] = true;
@@ -57,7 +48,7 @@ function SidebarContent({ onNavigate }) {
       }
       return next;
     });
-  }, [location.pathname]);
+  }, [location.pathname, visibleStructure]);
 
   const toggleGroup = (key) => {
     setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }));

@@ -249,6 +249,20 @@ export const NAV_STRUCTURE = [
   },
 ];
 
+export function getNavForRole(role) {
+  return NAV_STRUCTURE.reduce((acc, entry) => {
+    if (entry.type === 'link') {
+      if (hasPermission(role, entry.permission)) acc.push(entry);
+    } else if (entry.type === 'group') {
+      const allowedChildren = entry.children.filter((c) => hasPermission(role, c.permission));
+      if (allowedChildren.length > 0) {
+        acc.push({ ...entry, children: allowedChildren });
+      }
+    }
+    return acc;
+  }, []);
+}
+
 export function getDefaultRouteForRole(role) {
   if (role === ROLES.CASHIER) return '/pos';
   if (role === ROLES.INVENTORY_CLERK) return '/products';
