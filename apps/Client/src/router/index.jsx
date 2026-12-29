@@ -17,9 +17,9 @@ import InventoryHistoryPage from '@/features/stock/pages/InventoryHistoryPage.js
 import PurchasesPage from '@/features/purchasing/pages/PurchasesPage.jsx';
 import SuppliersPage from '@/features/purchasing/pages/SuppliersPage.jsx';
 import SupplierDetailPage from '@/features/purchasing/pages/SupplierDetailPage.jsx';
-import StaffPage from '../pages/staff/StaffPage.jsx';
-import StaffDetailPage from '../pages/staff/StaffDetailPage.jsx';
-import StaffRolesPage from '../pages/staff/StaffRolesPage.jsx';
+import StaffPage from '@/features/staff/pages/StaffPage.jsx';
+import StaffDetailPage from '@/features/staff/pages/StaffDetailPage.jsx';
+import StaffRolesPage from '@/features/staff/pages/StaffRolesPage.jsx';
 import CustomersPage from '@/features/customers/pages/CustomersPage.jsx';
 import CustomerDetailPage from '@/features/customers/pages/CustomerDetailPage.jsx';
 import ReturnsPage from '@/features/billing/pages/ReturnsPage.jsx';
