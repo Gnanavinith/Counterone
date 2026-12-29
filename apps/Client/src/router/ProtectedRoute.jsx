@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { authApi } from '../features/auth/api.js';
+import { authApi } from '@/features/auth/services/authApi.js';
 import { useAuthStore } from '@/shared/stores/authStore.js';
 import { useBranchStore } from '@/shared/stores/branchStore.js';
 import { SkeletonShell } from '@/shared/components/StateViews.jsx';
