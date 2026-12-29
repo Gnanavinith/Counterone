@@ -7,6 +7,7 @@ import { signAccessToken } from '../src/modules/auth/token.service.js';
 import { User } from '../src/modules/auth/user.model.js';
 import { resolveGstRatePercent } from '../src/modules/settings/settings.service.js';
 import { getFinancialYearCode } from '../src/modules/billing/invoiceNumber.service.js';
+import { assertSeedEnvironmentAllowed } from '../src/database/seeds/seed.config.js';
 
 describe('GarmentSuite Billing, Multi-Branch RBAC, GST Rules & FY Numbering', () => {
   it('resolves GST rates by HSN and price slab from Settings without hardcoding', () => {
@@ -225,5 +226,32 @@ describe('GarmentSuite Billing, Multi-Branch RBAC, GST Rules & FY Numbering', ()
     assert.equal(userJson.passwordHash, undefined);
     assert.equal(userJson.resetPasswordTokenHash, undefined);
     assert.equal(userJson.resetPasswordExpiresAt, undefined);
+  });
+
+  it('refuses to run seed in production and rejects placeholder SEED_DEMO_PASSWORD', () => {
+    assert.throws(
+      () =>
+        assertSeedEnvironmentAllowed({
+          NODE_ENV: 'production',
+          SEED_DEMO_PASSWORD: 'StrongPassword123',
+        }),
+      /blocked in production/i
+    );
+
+    assert.throws(
+      () =>
+        assertSeedEnvironmentAllowed({
+          NODE_ENV: 'development',
+          SEED_DEMO_PASSWORD: 'change-me-demo-password',
+        }),
+      /placeholder/i
+    );
+
+    assert.doesNotThrow(() =>
+      assertSeedEnvironmentAllowed({
+        NODE_ENV: 'development',
+        SEED_DEMO_PASSWORD: 'ValidDemoPassword123',
+      })
+    );
   });
 });
