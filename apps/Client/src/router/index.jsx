@@ -4,7 +4,7 @@ import ProtectedRoute from './ProtectedRoute.jsx';
 import RoleRoute from './RoleRoute.jsx';
 import { PERMISSIONS } from '@/shared/constants/rbac.js';
 import LoginPage from '@/features/auth/pages/LoginPage.jsx';
-import DashboardPage from '../pages/DashboardPage.jsx';
+import DashboardPage from '@/features/reports/pages/DashboardPage.jsx';
 import PosPage from '@/features/billing/pages/PosPage.jsx';
 import InvoicesPage from '@/features/billing/pages/InvoicesPage.jsx';
 import InvoiceDetailPage from '@/features/billing/pages/InvoiceDetailPage.jsx';
@@ -24,7 +24,7 @@ import CustomersPage from '@/features/customers/pages/CustomersPage.jsx';
 import CustomerDetailPage from '@/features/customers/pages/CustomerDetailPage.jsx';
 import ReturnsPage from '@/features/billing/pages/ReturnsPage.jsx';
 import BranchesPage from '@/features/branches/pages/BranchesPage.jsx';
-import ReportsPage from '../pages/ReportsPage.jsx';
+import ReportsPage from '@/features/reports/pages/ReportsPage.jsx';
 import SettingsPage from '../pages/SettingsPage.jsx';
 
 export default function AppRouter() {
