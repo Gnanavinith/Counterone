@@ -20,8 +20,8 @@ import SupplierDetailPage from '@/features/purchasing/pages/SupplierDetailPage.j
 import StaffPage from '../pages/staff/StaffPage.jsx';
 import StaffDetailPage from '../pages/staff/StaffDetailPage.jsx';
 import StaffRolesPage from '../pages/staff/StaffRolesPage.jsx';
-import CustomersPage from '../pages/CustomersPage.jsx';
-import CustomerDetailPage from '../pages/CustomerDetailPage.jsx';
+import CustomersPage from '@/features/customers/pages/CustomersPage.jsx';
+import CustomerDetailPage from '@/features/customers/pages/CustomerDetailPage.jsx';
 import ReturnsPage from '@/features/billing/pages/ReturnsPage.jsx';
 import BranchesPage from '../pages/BranchesPage.jsx';
 import ReportsPage from '../pages/ReportsPage.jsx';
