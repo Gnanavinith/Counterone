@@ -83,6 +83,7 @@
     min-height: 44px; padding: 0 1rem; border-radius: 8px;
     border: 1px solid var(--border); background: var(--surface);
     font-weight: 600; cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
   }
   .btn:hover { border-color: var(--primary); }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -92,6 +93,7 @@
   .input {
     width: 100%; min-height: 44px; padding: 0 0.75rem;
     background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    transition: border-color 150ms ease, background-color 150ms ease;
   }
   .input::placeholder { color: var(--muted); }
 
@@ -100,7 +102,11 @@
   .table th, .table td { padding: 0.75rem; border-bottom: 1px solid var(--border); }
   .table .amount { text-align: right; }
 
-  .nav-item { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; padding: 0 0.75rem; border-radius: 8px; color: var(--muted); }
+  .nav-item {
+    display: flex; align-items: center; gap: 0.75rem; min-height: 44px; padding: 0 0.75rem;
+    border-radius: 8px; color: var(--muted);
+    transition: background-color 150ms ease, color 150ms ease;
+  }
   .nav-item.active { background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); font-weight: 600; }
 
   /* Signature: price-tag shape for the bill total and offers */
@@ -125,6 +131,40 @@
   .skeleton-button { height: 44px; width: 7rem; }
   .skeleton-row { height: 3rem; margin-bottom: 0.5rem; }
   .skeleton-card { height: 7rem; border-radius: 12px; }
+
+  /* Page and drawer transitions */
+  .page-enter {
+    animation: pageEnter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .submenu-enter {
+    animation: submenuEnter 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .drawer-enter {
+    animation: drawerIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .backdrop-enter {
+    animation: fadeIn 180ms ease both;
+  }
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes submenuEnter {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drawerIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes shimmer {
@@ -133,7 +173,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skeleton { animation: none; }
+  .skeleton,
+  .page-enter,
+  .submenu-enter,
+  .drawer-enter,
+  .backdrop-enter {
+    animation: none;
+  }
+  .btn,
+  .input,
+  .nav-item {
+    transition: none;
+  }
 }
 
 /* 80mm thermal receipt: put .receipt on the printable element */

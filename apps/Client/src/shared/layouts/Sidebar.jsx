@@ -131,7 +131,7 @@ function SidebarContent({ onNavigate }) {
               </button>
 
               {isOpen && (
-                <div className="ml-6 space-y-0.5 border-l border-[var(--border)] pl-2">
+                <div className="submenu-enter ml-6 space-y-0.5 border-l border-[var(--border)] pl-2">
                   {entry.children.map((child) => {
                     const active = isChildActive(location.pathname, child);
                     return (
@@ -179,11 +179,11 @@ export default function Sidebar({ mobileOpen = false, onCloseMobile }) {
       {mobileOpen && (
         <div className="fixed inset-0 z-40 flex md:hidden">
           <div
-            className="fixed inset-0 bg-black/50"
+            className="backdrop-enter fixed inset-0 bg-black/50"
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <aside className="relative z-50 flex w-72 max-w-[85vw] flex-col border-r border-[var(--border)] bg-[var(--surface)]">
+          <aside className="drawer-enter relative z-50 flex w-72 max-w-[85vw] flex-col border-r border-[var(--border)] bg-[var(--surface)]">
             <SidebarContent onNavigate={onCloseMobile} />
           </aside>
         </div>

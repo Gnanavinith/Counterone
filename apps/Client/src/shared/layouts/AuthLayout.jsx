@@ -9,7 +9,7 @@ export default function AuthLayout({ children }) {
           <BrandLogo />
           <span className="caption">Billing &amp; Inventory</span>
         </div>
-        <div className="card">{children}</div>
+        <div className="card page-enter">{children}</div>
       </div>
     </div>
   );
